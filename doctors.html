@@ -57,11 +57,11 @@
       <div class="page-hero-row">
         <div>
           <div class="eyebrow"><span class="dot"></span>CLINICAL NETWORK // SPECIALIST DISCOVERY</div>
-          <h1 class="section-title" style="margin-bottom:8px;">Verified Specialist Directory (Demo)</h1>
-          <p class="section-subtitle">Connect Q-Risk escalations and OCR report summaries with board-certified specialists.</p>
+          <h1 class="section-title" style="margin-bottom:8px;">Local Doctor Directory — Salem</h1>
+          <p class="section-subtitle">Hospital-listed specialists in Salem, Tamil Nadu. Confirm current availability directly with each hospital.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <input type="search" id="docSearch" class="form-control" style="width:220px;" placeholder="Search name or specialty..." />
+          <input type="search" id="docSearch" class="form-control" style="width:240px;" placeholder="Search doctor, specialty, or location..." />
           <select id="docSpecFilter" class="form-control" style="width:180px;">
             <option value="all">All Specialties</option>
             <option value="Cardiology">Cardiology</option>
@@ -75,64 +75,382 @@
   </section>
 
   <main class="container" style="padding-top:28px;padding-bottom:64px;">
-    <div id="doctorsGrid" class="modules-grid"></div>
+    <section class="doctor-maps-section" aria-labelledby="doctorMapsTitle">
+      <h2 id="doctorMapsTitle">Hospitals across Salem City</h2>
+      <p class="doctor-map-address">Explore Google Maps results for hospitals throughout Salem. Individual directory entries below include their own directions links.</p>
+      <iframe
+        class="doctor-map-frame"
+        title="Google Maps search for hospitals in Salem, Tamil Nadu"
+        src="https://maps.google.com/maps?q=hospitals%20in%20Salem%2C%20Tamil%20Nadu&amp;output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+      <a class="btn btn-secondary btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=hospitals%20in%20Salem%2C%20Tamil%20Nadu" target="_blank" rel="noopener noreferrer">Open all Google Maps results</a>
+    </section>
+    <section class="hospital-directory-section" aria-labelledby="hospitalDirectoryTitle">
+      <div class="hospital-directory-heading">
+        <h2 id="hospitalDirectoryTitle">Salem hospital directory</h2>
+        <input type="search" id="hospitalSearch" class="form-control" placeholder="Search hospitals or areas..." aria-label="Search Salem hospitals" />
+      </div>
+      <p class="hospital-directory-note">Includes Salem City Corporation directory entries and hospital-published listings. Some municipal entries may be outdated or refer to clinics and nursing homes; call to confirm before travelling.</p>
+      <div id="hospitalsGrid" class="modules-grid"></div>
+      <p class="hospital-directory-sources">
+        Sources:
+        <a href="http://www.salemcorporation.gov.in/hospital.php" target="_blank" rel="noopener noreferrer">Salem City Municipal Corporation</a> ·
+        <a href="https://salem.nic.in/public-utility-category/hospitals/" target="_blank" rel="noopener noreferrer">Salem District Government hospital directory</a>
+      </p>
+    </section>
+    <section class="local-doctor-section" aria-labelledby="localDoctorTitle">
+      <h2 id="localDoctorTitle">Local doctors</h2>
+      <div id="doctorsGrid" class="modules-grid"></div>
+    </section>
   </main>
 
   <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
   <script src="js/main.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      const municipalDirectory = 'http://www.salemcorporation.gov.in/hospital.php';
       const doctors = [
-        { name: 'Dr. Meera Nair, MD', spec: 'Cardiology', exp: '14 yrs • Electrophysiology', mode: 'Telehealth & Clinic', slot: 'Tomorrow 10:30 AM', organ: 'Q-HEART' },
-        { name: 'Dr. Arjun Kulkarni, DM', spec: 'Neurology', exp: '11 yrs • Autonomic Disorders', mode: 'Telehealth Ready', slot: 'Today 4:00 PM', organ: 'Q-NEURO' },
-        { name: 'Dr. Elena Rostova, MD', spec: 'Pulmonology', exp: '16 yrs • Respiratory Care', mode: 'Clinic & Video', slot: 'Thu 11:15 AM', organ: 'Q-RESPIRA' },
-        { name: 'Dr. Siddharth Verma, MD', spec: 'Internal Medicine', exp: '9 yrs • Metabolic & Lab Review', mode: 'Telehealth Ready', slot: 'Today 6:30 PM', organ: 'Q-REPORT' },
-        { name: 'Dr. Priya Menon, MD', spec: 'Cardiology', exp: '12 yrs • Preventive Cardiology', mode: 'Video Consult', slot: 'Fri 9:00 AM', organ: 'Q-RISK' },
-        { name: 'Dr. Daniel Cho, MD', spec: 'Internal Medicine', exp: '15 yrs • Renal & Hepatology', mode: 'Clinic & Video', slot: 'Mon 2:00 PM', organ: 'Q-RENAL' }
+        {
+          name: 'Dr. Sivasubramani',
+          spec: 'Cardiology',
+          title: 'Consultant Cardiologist',
+          experience: '10+ years',
+          clinic: 'NAAM Hospitals',
+          address: 'No. 55, Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          phone: '+91 427 222 3000',
+          mapsQuery: 'NAAM Hospitals, No. 55 Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          source: 'https://naamhospitals.com/doctor/dr-sivasubramani-46',
+          organ: 'Q-HEART'
+        },
+        {
+          name: 'Dr. Muthukumaran',
+          spec: 'Neurology',
+          title: 'Consultant Neurologist',
+          experience: 'MBBS, MD, DM (Neurology)',
+          clinic: 'NAAM Hospitals',
+          address: 'No. 55, Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          phone: '+91 427 222 3000',
+          mapsQuery: 'NAAM Hospitals, No. 55 Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          source: 'https://naamhospitals.com/doctor/dr-muthukumaran-51',
+          organ: 'Q-NEURO'
+        },
+        {
+          name: 'Dr. Kishore Kanna',
+          spec: 'Pulmonology',
+          title: 'Consultant Pulmonologist',
+          experience: 'Listed by NAAM Hospitals',
+          clinic: 'NAAM Hospitals',
+          address: 'No. 55, Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          phone: '+91 427 222 3000',
+          mapsQuery: 'NAAM Hospitals, No. 55 Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          source: 'https://naamhospitals.com/doctors.html',
+          organ: 'Q-RESPIRA'
+        },
+        {
+          name: 'Dr. Selvakumar',
+          spec: 'Internal Medicine',
+          title: 'Consultant General Physician',
+          experience: 'MBBS, MD (General Medicine)',
+          clinic: 'NAAM Hospitals',
+          address: 'No. 55, Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          phone: '+91 427 222 3000',
+          mapsQuery: 'NAAM Hospitals, No. 55 Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          source: 'https://naamhospitals.com/doctor/dr-selvakumar-36',
+          organ: 'Q-REPORT'
+        },
+        {
+          name: 'Dr. C. Krishna Kumar',
+          spec: 'Cardiology',
+          title: 'Interventional Cardiologist',
+          experience: 'MBBS, MD, DM (Cardiology)',
+          clinic: 'Salem Gopi Hospital',
+          address: '23-B, Ramakrishna Road, Hasthampatti, Salem, Tamil Nadu 636007',
+          phone: '+91 427 266 6444',
+          mapsQuery: 'Salem Gopi Hospital, 23-B Ramakrishna Road, Hasthampatti, Salem, Tamil Nadu 636007',
+          source: 'https://www.salemgopihospital.in/doctors/dr-c-krishna-kumar',
+          organ: 'Q-HEART'
+        },
+        {
+          name: 'Dr. D. Mahadevan',
+          spec: 'Neurology',
+          title: 'Senior Consultant Neurologist',
+          experience: 'Listed by Salem Gopi Hospitals',
+          clinic: 'Salem Gopi Hospital',
+          address: '23-B, Ramakrishna Road, Hasthampatti, Salem, Tamil Nadu 636007',
+          phone: '+91 427 266 6444',
+          mapsQuery: 'Salem Gopi Hospital, 23-B Ramakrishna Road, Hasthampatti, Salem, Tamil Nadu 636007',
+          source: 'https://www.salemgopihospital.in/doctors/dr-d-mahadevan',
+          organ: 'Q-NEURO'
+        },
+        {
+          name: 'Dr. V. Viswanathan',
+          spec: 'Pulmonology',
+          title: 'Consultant Pulmonologist',
+          experience: 'Listed by Salem Gopi Hospitals',
+          clinic: 'Salem Gopi Hospital',
+          address: '23-B, Ramakrishna Road, Hasthampatti, Salem, Tamil Nadu 636007',
+          phone: '+91 427 266 6444',
+          mapsQuery: 'Salem Gopi Hospital, 23-B Ramakrishna Road, Hasthampatti, Salem, Tamil Nadu 636007',
+          source: 'https://www.salemgopihospital.in/doctors/dr-v-viswanathan',
+          organ: 'Q-RESPIRA'
+        }
       ];
 
+      const hospitals = [
+        {
+          name: 'Government Mohan Kumaramangalam Medical College Hospital',
+          type: 'Government hospital',
+          address: 'Salem, Tamil Nadu 636001',
+          phone: '0427 221 0563',
+          mapsQuery: 'Government Mohan Kumaramangalam Medical College Hospital, Salem, Tamil Nadu 636001',
+          source: 'https://salem.nic.in/public-utility/government-mohan-kumaramangalam-medical-college-hospital/'
+        },
+        {
+          name: 'NAAM Hospitals',
+          type: 'Multispecialty hospital',
+          address: 'No. 55, Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          phone: '0427 222 3000',
+          mapsQuery: 'NAAM Hospitals, No. 55 Sankagiri Main Road, Annadhanapatti, Salem, Tamil Nadu 636002',
+          source: 'https://naamhospitals.com/contact.html'
+        },
+        {
+          name: 'Salem Gopi Hospital',
+          type: 'Multispecialty hospital',
+          address: '23-B, Ramakrishna Road, Hasthampatti, Salem, Tamil Nadu 636007',
+          phone: '0427 266 6444',
+          mapsQuery: 'Salem Gopi Hospital, 23-B Ramakrishna Road, Hasthampatti, Salem, Tamil Nadu 636007',
+          source: 'https://www.salemgopihospital.in/doctors'
+        },
+        {
+          name: 'SKS Hospital',
+          type: 'Multispecialty hospital',
+          address: '23, SKS Hospital Road, Alagapuram, Salem, Tamil Nadu 636004',
+          phone: '0427 403 3333',
+          mapsQuery: 'SKS Hospital, 23 SKS Hospital Road, Alagapuram, Salem, Tamil Nadu 636004',
+          source: 'https://www.skshospital.org/contact-us-2/'
+        },
+        {
+          name: 'Neuro Foundation',
+          type: 'Specialty hospital',
+          address: '4/1, 4/2 Vijayaraj Tower, Meyyanur Main Road, Three Roads, Salem, Tamil Nadu 636009',
+          phone: '0427 2777 100',
+          mapsQuery: 'Neuro Foundation, Vijayaraj Tower, Meyyanur Main Road, Salem, Tamil Nadu 636009',
+          source: 'https://neurofoundation.in/contact-us/'
+        },
+        {
+          name: 'Sri Gokulam Hospital',
+          type: 'Multispecialty hospital',
+          address: '3/60, Meyyanur Main Road, Salem, Tamil Nadu 636004',
+          phone: '0427 255 5000',
+          mapsQuery: 'Sri Gokulam Hospital, 3/60 Meyyanur Main Road, Salem, Tamil Nadu 636004',
+          source: 'https://srigokulamhospital.com/facilities-detail.php?id=19'
+        },
+        {
+          name: 'Sri Gokulam Speciality Hospital',
+          type: 'Specialty hospital',
+          address: '202, Bangalore Bypass Road, Salem, Tamil Nadu 636004',
+          phone: '0427 233 8800',
+          mapsQuery: 'Sri Gokulam Speciality Hospital, 202 Bangalore Bypass Road, Salem, Tamil Nadu 636004',
+          source: 'https://srigokulamhospital.com/facilities-detail.php?id=19'
+        },
+        {
+          name: 'Salem Polyclinic',
+          type: 'Polyclinic',
+          address: '266/128, Omalur Road, Salem, Tamil Nadu 636007',
+          mapsQuery: 'Salem Polyclinic, 266/128 Omalur Road, Salem, Tamil Nadu 636007',
+          source: municipalDirectory
+        },
+        {
+          name: 'Sri Vasantham Hospital',
+          type: 'Hospital',
+          address: '52/1, Sangagiri Main Road, opposite D.S.P. Office, Salem, Tamil Nadu 636006',
+          mapsQuery: 'Sri Vasantham Hospital, 52/1 Sangagiri Main Road, Salem, Tamil Nadu 636006',
+          source: municipalDirectory
+        },
+        {
+          name: 'Mariappa Nursing Home',
+          type: 'Nursing home',
+          address: 'Kambar Street, Salem, Tamil Nadu 636005',
+          mapsQuery: 'Mariappa Nursing Home, Kambar Street, Salem, Tamil Nadu 636005',
+          source: municipalDirectory
+        },
+        {
+          name: 'Sivaji Nursing Home',
+          type: 'Nursing home',
+          address: '285, Trichy Main Road, Salem, Tamil Nadu 636006',
+          mapsQuery: 'Sivaji Nursing Home, 285 Trichy Main Road, Salem, Tamil Nadu 636006',
+          source: municipalDirectory
+        },
+        {
+          name: 'T.V.G. Hospital',
+          type: 'Hospital',
+          address: '181, Trichy Main Road, Gugai, Salem, Tamil Nadu 636006',
+          mapsQuery: 'TVG Hospital, 181 Trichy Main Road, Gugai, Salem, Tamil Nadu 636006',
+          source: municipalDirectory
+        },
+        {
+          name: 'R.C.R. Nursing Home',
+          type: 'Nursing home',
+          address: '143A, Trichy Main Road, Gugai, Salem, Tamil Nadu 636006',
+          mapsQuery: 'RCR Nursing Home, 143A Trichy Main Road, Gugai, Salem, Tamil Nadu 636006',
+          source: municipalDirectory
+        },
+        {
+          name: 'SPMM Hospital',
+          type: 'Hospital',
+          address: 'Ammapet, Salem, Tamil Nadu 636003',
+          mapsQuery: 'SPMM Hospital, Ammapet, Salem, Tamil Nadu 636003',
+          source: municipalDirectory
+        },
+        {
+          name: 'Rangapanthu Clinic',
+          type: 'Clinic',
+          address: '3rd Cross, Anna Nagar, Ponnammapet, Salem, Tamil Nadu 636003',
+          mapsQuery: 'Rangapanthu Clinic, Anna Nagar, Ponnammapet, Salem, Tamil Nadu 636003',
+          source: municipalDirectory
+        },
+        {
+          name: 'Dr. Soundarafajan Nursing Home',
+          type: 'Nursing home',
+          address: 'Dadagapatti, Salem, Tamil Nadu 636006',
+          mapsQuery: 'Dr Soundarafajan Nursing Home, Dadagapatti, Salem, Tamil Nadu 636006',
+          source: municipalDirectory
+        },
+        {
+          name: 'VARAAADARAJAN NURSING HOME',
+          type: 'Nursing home',
+          address: 'Gugai, Salem, Tamil Nadu 636010',
+          mapsQuery: 'VARAAADARAJAN NURSING HOME, Gugai, Salem, Tamil Nadu 636010',
+          source: municipalDirectory
+        },
+        {
+          name: 'Vidya Hospital',
+          type: 'Hospital',
+          address: 'Salem, Tamil Nadu 636010',
+          mapsQuery: 'Vidya Hospital, Salem, Tamil Nadu 636010',
+          source: municipalDirectory
+        },
+        {
+          name: 'Baby Clinic',
+          type: 'Clinic',
+          address: '3/153, Ex-Service Man Colony, Raddiyur, Salem, Tamil Nadu 636004',
+          mapsQuery: 'Baby Clinic, Ex-Service Man Colony, Salem, Tamil Nadu 636004',
+          source: municipalDirectory
+        },
+        {
+          name: 'Jaya Nursing Home',
+          type: 'Nursing home',
+          address: '21B, India Gandhi Road, Fairlands, Salem, Tamil Nadu 636016',
+          mapsQuery: 'Jaya Nursing Home, Fairlands, Salem, Tamil Nadu 636016',
+          source: municipalDirectory
+        },
+        {
+          name: 'Maternity Home, Kitchipalayam',
+          type: 'Maternity facility',
+          address: 'Kitchipalayam, Salem, Tamil Nadu 636010',
+          mapsQuery: 'Maternity Home, Kitchipalayam, Salem, Tamil Nadu 636010',
+          source: municipalDirectory
+        },
+        {
+          name: 'Maternity Center, Jagir KamanaiChenpatty',
+          type: 'Maternity facility',
+          address: 'Jagir KamanaiChenpatty, Salem, Tamil Nadu 636010',
+          mapsQuery: 'Maternity Center, Jagir KamanaiChenpatty, Salem, Tamil Nadu 636010',
+          source: municipalDirectory
+        },
+        {
+          name: 'Sri Ram Hospital',
+          type: 'Hospital',
+          address: '20, 2nd Agraharam, Salem, Tamil Nadu 636001',
+          mapsQuery: 'Sri Ram Hospital, 20 2nd Agraharam, Salem, Tamil Nadu 636001',
+          source: municipalDirectory
+        },
+        {
+          name: 'Lakshmi Maternity Clinic',
+          type: 'Maternity clinic',
+          address: 'Dadagapatti, Salem, Tamil Nadu 636010',
+          mapsQuery: 'Lakshmi Maternity Clinic, Dadagapatti, Salem, Tamil Nadu 636010',
+          source: municipalDirectory
+        }
+      ];
+
+      const hospitalsGrid = document.getElementById('hospitalsGrid');
+      const hospitalSearch = document.getElementById('hospitalSearch');
       const grid = document.getElementById('doctorsGrid');
       const search = document.getElementById('docSearch');
       const filter = document.getElementById('docSpecFilter');
+
+      function renderHospitals() {
+        const q = hospitalSearch.value.trim().toLowerCase();
+        const list = hospitals.filter((hospital) =>
+          [hospital.name, hospital.type, hospital.address].some((value) => value.toLowerCase().includes(q))
+        );
+
+        hospitalsGrid.innerHTML = list.length
+          ? list.map((hospital) => {
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hospital.mapsQuery)}`;
+            const phoneLink = hospital.phone
+              ? `<a href="tel:${hospital.phone.replace(/[^\d+]/g, '')}">${window.QX.escapeHtml(hospital.phone)}</a>`
+              : '';
+            return `
+              <article class="module-card">
+                <span class="badge badge-cyan">${window.QX.escapeHtml(hospital.type)}</span>
+                <h3>${window.QX.escapeHtml(hospital.name)}</h3>
+                <p class="hospital-card-address">${window.QX.escapeHtml(hospital.address)}</p>
+                ${phoneLink}
+                <div class="doctor-card-actions">
+                  <a class="btn btn-primary btn-sm" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                  <a class="btn btn-secondary btn-sm" href="${window.QX.escapeHtml(hospital.source)}" target="_blank" rel="noopener noreferrer">Listing source</a>
+                </div>
+              </article>
+            `;
+          }).join('')
+          : '<p class="doctor-empty-state">No Salem hospitals match this search.</p>';
+      }
 
       function render() {
         const q = search.value.trim().toLowerCase();
         const s = filter.value;
         const list = doctors.filter((d) => {
           const matchSpec = s === 'all' || d.spec === s;
-          const matchQ = !q || d.name.toLowerCase().includes(q) || d.spec.toLowerCase().includes(q) || d.exp.toLowerCase().includes(q);
+          const matchQ = !q || [d.name, d.spec, d.title, d.clinic, d.address].some((value) => value.toLowerCase().includes(q));
           return matchSpec && matchQ;
         });
 
-        grid.innerHTML = list
-          .map(
-            (d) => `
+        grid.innerHTML = list.length
+          ? list.map((d) => {
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.mapsQuery)}`;
+            const phoneUrl = `tel:${d.phone.replace(/[^\d+]/g, '')}`;
+            return `
           <article class="module-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <span class="badge badge-cyan">${d.spec}</span>
-              <span class="badge badge-purple">${d.organ}</span>
+              <span class="badge badge-cyan">${window.QX.escapeHtml(d.spec)}</span>
+              <span class="badge badge-purple">${window.QX.escapeHtml(d.organ)}</span>
             </div>
             <h3 style="margin-bottom:4px;">${window.QX.escapeHtml(d.name)}</h3>
-            <p style="margin-bottom:10px;">${window.QX.escapeHtml(d.exp)}</p>
-            <div class="organ-param-box" style="margin-bottom:16px;">
-              <div class="organ-param-lbl">${window.QX.escapeHtml(d.mode)}</div>
-              <div style="font-size:0.86rem;color:#6ee7b7;font-weight:600;">Next Slot: ${window.QX.escapeHtml(d.slot)}</div>
+            <p class="doctor-card-title">${window.QX.escapeHtml(d.title)} · ${window.QX.escapeHtml(d.experience)}</p>
+            <div class="doctor-card-location">
+              <strong>${window.QX.escapeHtml(d.clinic)}</strong>
+              <span>${window.QX.escapeHtml(d.address)}</span>
+              <a href="${phoneUrl}">${window.QX.escapeHtml(d.phone)}</a>
             </div>
-            <button type="button" class="btn btn-primary btn-sm book-doc-btn" data-doc="${window.QX.escapeHtml(d.name)}">Request Demo Consult</button>
+            <div class="doctor-card-actions">
+              <a class="btn btn-primary btn-sm" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a class="btn btn-secondary btn-sm" href="${window.QX.escapeHtml(d.source)}" target="_blank" rel="noopener noreferrer">Hospital listing</a>
+            </div>
           </article>
-        `
-          )
-          .join('');
-
-        grid.querySelectorAll('.book-doc-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            window.QX.toast(`Consult request queued for ${btn.dataset.doc} (Demo)`);
-          });
-        });
+            `;
+          }).join('')
+          : '<p class="doctor-empty-state">No local doctors match this search. Try another name or specialty.</p>';
       }
 
+      hospitalSearch.addEventListener('input', renderHospitals);
       search.addEventListener('input', render);
       filter.addEventListener('change', render);
+      renderHospitals();
       render();
     });
   </script>

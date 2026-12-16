@@ -6,52 +6,19 @@
   'use strict';
 
   document.addEventListener('DOMContentLoaded', () => {
-    const dashBodyStage = document.getElementById('dashMiniBodyStage');
-    if (!dashBodyStage) return;
+    global.QXCharts?.initDashboardCharts();
 
-    const charts = global.QXCharts?.initDashboardCharts() || {};
-
-    let miniHolo = null;
-    if (global.QXHumanHologram) {
-      miniHolo = new global.QXHumanHologram(dashBodyStage, {
-        interactive: true,
-        autoRotate: true,
-        compact: true,
-        showParticles: false,
-        onOrganSelect: (id) => updateFocusLabel(id)
-      });
-    }
-
-    const focusLabel = document.getElementById('dashOrganFocusLabel');
-    function updateFocusLabel(organId) {
-      if (!focusLabel) return;
-      focusLabel.textContent = organId ? `Highlighted: ${organId.toUpperCase()}` : 'Full Body Overview';
-    }
-
-    document.querySelectorAll('[data-dash-organ]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const organ = btn.getAttribute('data-dash-organ');
-        if (organ === 'reset') {
-          miniHolo?.resetView();
-          updateFocusLabel(null);
-        } else {
-          miniHolo?.focusOrgan(organ);
-          updateFocusLabel(organ);
-        }
-      });
-    });
-
-    // Live Demo Telemetry Stream Simulation
+    // Simulated telemetry stream
     const hrVal = document.getElementById('kpiHeartRate');
     const spo2Val = document.getElementById('kpiSpO2');
     const hrvVal = document.getElementById('kpiHrv');
-    const streamBtn = document.getElementById('toggleDemoStreamBtn');
+    const streamBtn = document.getElementById('toggleTelemetryStreamBtn');
     let streaming = true;
 
     if (streamBtn) {
       streamBtn.addEventListener('click', () => {
         streaming = !streaming;
-        streamBtn.textContent = streaming ? 'Pause Demo Stream' : 'Resume Demo Stream';
+        streamBtn.textContent = streaming ? 'Pause Telemetry' : 'Resume Telemetry';
         global.QX.toast(streaming ? 'Simulated telemetry stream active' : 'Simulated stream paused');
       });
     }
@@ -64,13 +31,47 @@
       if (hrVal) hrVal.textContent = `${bpm} BPM`;
       if (spo2Val) spo2Val.textContent = `${spo2}%`;
       if (hrvVal) hrvVal.textContent = `${hrv} ms`;
-
-      if (charts.heart) {
-        const ds = charts.heart.data.datasets[0].data;
-        ds[ds.length - 1] = bpm;
-        charts.heart.update('none');
-      }
     }, 2800);
+
+    const detailsForm = document.getElementById('dashDetailsForm');
+    const detailsStatus = document.getElementById('dashDetailsStatus');
+    if (detailsForm && detailsStatus) {
+      const submitButton = detailsForm.querySelector('button[type="submit"]');
+      detailsForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(detailsForm);
+        const value = (name) => formData.get(name)?.toString().trim() || '';
+        const payload = {
+          name: value('name'),
+          age: Number(value('age')),
+          gender: value('gender'),
+          conditions: value('conditions'),
+          allergies: value('allergies'),
+          medications: value('medications'),
+          consent: formData.get('consent') === 'on'
+        };
+
+        if (submitButton) submitButton.disabled = true;
+        detailsStatus.textContent = 'Saving details to MySQL...';
+        try {
+          const response = await global.QX.api.request('/patient-details', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          detailsForm.reset();
+          detailsStatus.textContent = response.data?.message || 'Details saved to MySQL.';
+          global.QX.toast('Details saved to MySQL', 'success');
+        } catch (error) {
+          const message = error instanceof Error
+            ? error.message
+            : 'Unable to save details. Check the server and MySQL connection.';
+          detailsStatus.textContent = message;
+          global.QX.toast(message, 'warn');
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+        }
+      });
+    }
 
     // Quick Q-Care mini widget on dashboard
     const quickForm = document.getElementById('dashQuickCareForm');
@@ -85,7 +86,7 @@
         if (lower.includes('chest pain') || lower.includes('shortness of breath')) {
           quickReply.innerHTML = `<span class="badge badge-crimson">URGENT ESCALATION</span> If you are experiencing chest pain or difficulty breathing, contact emergency services immediately.`;
         } else {
-          quickReply.innerHTML = `<span class="badge badge-cyan">Q-CARE DEMO</span> Query logged ("${global.QX.escapeHtml(q)}"). Open the full <a href="chatbot.html" style="color:var(--cyan);text-decoration:underline;">Q-Care Assistant</a> for guided non-diagnostic health info.`;
+          quickReply.innerHTML = `<span class="badge badge-cyan">Q-CARE</span> Open the full <a href="chatbot.html" style="color:var(--cyan);text-decoration:underline;">Q-Care Assistant</a> for guided non-diagnostic health information about this topic.`;
         }
         quickInput.value = '';
       });

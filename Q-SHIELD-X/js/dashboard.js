@@ -41,17 +41,17 @@
       });
     });
 
-    // Live Demo Telemetry Stream Simulation
+    // Simulated telemetry stream
     const hrVal = document.getElementById('kpiHeartRate');
     const spo2Val = document.getElementById('kpiSpO2');
     const hrvVal = document.getElementById('kpiHrv');
-    const streamBtn = document.getElementById('toggleDemoStreamBtn');
+    const streamBtn = document.getElementById('toggleTelemetryStreamBtn');
     let streaming = true;
 
     if (streamBtn) {
       streamBtn.addEventListener('click', () => {
         streaming = !streaming;
-        streamBtn.textContent = streaming ? 'Pause Demo Stream' : 'Resume Demo Stream';
+        streamBtn.textContent = streaming ? 'Pause Telemetry' : 'Resume Telemetry';
         global.QX.toast(streaming ? 'Simulated telemetry stream active' : 'Simulated stream paused');
       });
     }
@@ -85,7 +85,7 @@
         if (lower.includes('chest pain') || lower.includes('shortness of breath')) {
           quickReply.innerHTML = `<span class="badge badge-crimson">URGENT ESCALATION</span> If you are experiencing chest pain or difficulty breathing, contact emergency services immediately.`;
         } else {
-          quickReply.innerHTML = `<span class="badge badge-cyan">Q-CARE DEMO</span> Query logged ("${global.QX.escapeHtml(q)}"). Open the full <a href="chatbot.html" style="color:var(--cyan);text-decoration:underline;">Q-Care Assistant</a> for guided non-diagnostic health info.`;
+          quickReply.innerHTML = `<span class="badge badge-cyan">Q-CARE</span> Query logged ("${global.QX.escapeHtml(q)}"). Open the full <a href="chatbot.html" style="color:var(--cyan);text-decoration:underline;">Q-Care Assistant</a> for guided non-diagnostic health info.`;
         }
         quickInput.value = '';
       });

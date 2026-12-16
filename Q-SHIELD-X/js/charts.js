@@ -47,7 +47,7 @@
           labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', 'Now'],
           datasets: [
             {
-              label: 'Heart Rate (BPM - Demo)',
+              label: 'Heart Rate (BPM - Simulated)',
               data: [62, 59, 71, 78, 74, 70, 72],
               borderColor: '#00f0ff',
               backgroundColor: 'rgba(0, 240, 255, 0.14)',
@@ -56,7 +56,7 @@
               pointRadius: 3
             },
             {
-              label: 'HRV RMSSD (ms - Demo)',
+              label: 'HRV RMSSD (ms - Simulated)',
               data: [54, 58, 49, 44, 46, 50, 48],
               borderColor: '#8b5cf6',
               backgroundColor: 'rgba(139, 92, 246, 0.08)',
@@ -159,7 +159,7 @@
           labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
           datasets: [
             {
-              label: 'Resting HR (BPM - Demo)',
+              label: 'Resting HR (BPM - Simulated)',
               data: [68, 70, 69, 73, 71, 67, 72],
               borderColor: '#f43f5e',
               backgroundColor: 'rgba(244, 63, 94, 0.14)',

@@ -15,9 +15,9 @@
       functionDesc:
         'Central command of cognition, motor coordination, autonomic regulation, and sensory integration via cortical networks and brainstem pathways.',
       parameters: [
-        { label: 'Neural Sync Index', value: '94.2% (Demo)' },
+        { label: 'Neural Sync Index', value: '94.2% (Illustrative)' },
         { label: 'Autonomic Balance', value: 'Sympathetic / Vagal' },
-        { label: 'Sleep / Recovery', value: '7.4 hrs (Demo)' },
+        { label: 'Sleep / Recovery', value: '7.4 hrs (Illustrative)' },
         { label: 'Signal Integrity', value: 'Illustrative 3D' }
       ],
       details: [
@@ -36,10 +36,10 @@
       functionDesc:
         'Four-chambered muscular pump driving systemic and pulmonary circulation through coordinated electrical depolarization and mechanical contraction.',
       parameters: [
-        { label: 'Heart Rate', value: '72 BPM (Demo)' },
-        { label: 'HRV (RMSSD)', value: '48 ms (Demo)' },
+        { label: 'Heart Rate', value: '72 BPM (Illustrative)' },
+        { label: 'HRV (RMSSD)', value: '48 ms (Illustrative)' },
         { label: 'ECG Lead Status', value: 'AD8232 Ready' },
-        { label: 'Signal Quality', value: '98% Clean (Demo)' }
+        { label: 'Signal Quality', value: '98% Clean (Illustrative)' }
       ],
       details: [
         'Heartbeat monitoring and pulse-rate history tracking.',
@@ -57,8 +57,8 @@
       functionDesc:
         'Paired alveolar gas-exchange organs oxygenating pulmonary capillary blood and eliminating carbon dioxide through rhythmic diaphragmatic ventilation.',
       parameters: [
-        { label: 'SpO2 Saturation', value: '98.4% (Demo)' },
-        { label: 'Resp. Rate', value: '15 br/min (Demo)' },
+        { label: 'SpO2 Saturation', value: '98.4% (Illustrative)' },
+        { label: 'Resp. Rate', value: '15 br/min (Illustrative)' },
         { label: 'Pulse Oximetry', value: 'MAX30102 Ready' },
         { label: 'Expansion Cycle', value: 'Illustrative 3D' }
       ],
@@ -80,7 +80,7 @@
       parameters: [
         { label: 'ALT / AST Panel', value: 'Report OCR Ready' },
         { label: 'Bilirubin Ref.', value: '0.2–1.2 mg/dL' },
-        { label: 'Metabolic Status', value: 'Nominal (Demo)' },
+        { label: 'Metabolic Status', value: 'Nominal (Illustrative)' },
         { label: 'Data Source', value: 'Lab PDF / OCR' }
       ],
       details: [
@@ -100,7 +100,7 @@
         'Bilateral filtration organs regulating extracellular fluid volume, electrolyte balance, acid-base homeostasis, and metabolic waste excretion.',
       parameters: [
         { label: 'eGFR / Creatinine', value: 'Report OCR Ready' },
-        { label: 'Hydration Cue', value: 'Balanced (Demo)' },
+        { label: 'Hydration Cue', value: 'Balanced (Illustrative)' },
         { label: 'Electrolytes', value: 'Na+ / K+ Tracked' }
       ],
       details: [
@@ -121,7 +121,7 @@
       parameters: [
         { label: 'Metabolic Window', value: 'Post-Prandial' },
         { label: 'Symptom Log', value: 'Q-CARE Ready' },
-        { label: 'Nutrition Notes', value: 'Tracked (Demo)' },
+        { label: 'Nutrition Notes', value: 'Tracked (Illustrative)' },
         { label: 'Visualization', value: 'Illustrative 3D' }
       ],
       details: [
@@ -241,9 +241,9 @@
       functionDesc:
         'Houses the central nervous system, special sensory organs, and upper airway entry points critical for neuro-vascular monitoring.',
       parameters: [
-        { label: 'Skin Temp Est.', value: '36.7 °C (Demo)' },
+        { label: 'Skin Temp Est.', value: '36.7 °C (Illustrative)' },
         { label: 'Cranial Focus', value: 'Brain + Skull' },
-        { label: 'Alertness Log', value: 'Nominal (Demo)' },
+        { label: 'Alertness Log', value: 'Nominal (Illustrative)' },
         { label: 'Triage Support', value: 'Q-CARE Active' }
       ],
       details: [
@@ -261,7 +261,7 @@
       functionDesc:
         'Vital anatomical corridor carrying the cervical spinal cord, carotid vasculature, trachea, esophagus, and thyroid endocrine gland.',
       parameters: [
-        { label: 'Carotid Pulse', value: '72 BPM (Demo)' },
+        { label: 'Carotid Pulse', value: '72 BPM (Illustrative)' },
         { label: 'TSH / Thyroid', value: 'Report OCR Ready' },
         { label: 'Airway Axis', value: 'Trachea Visible' },
         { label: 'Signal Conduit', value: 'Brain → Spine' }
@@ -281,9 +281,9 @@
       functionDesc:
         'Protective musculoskeletal thorax enclosing the heart, great vessels, and bilateral lungs for continuous cardiopulmonary coordination.',
       parameters: [
-        { label: 'Cardio-Resp Sync', value: 'Optimal (Demo)' },
+        { label: 'Cardio-Resp Sync', value: 'Optimal (Illustrative)' },
         { label: 'ECG + SpO2', value: 'AD8232 + MAX30102' },
-        { label: 'BP Reference', value: '118/76 mmHg (Demo)' },
+        { label: 'BP Reference', value: '118/76 mmHg (Illustrative)' },
         { label: 'Risk Triage', value: 'Red-Flag Aware' }
       ],
       details: [
@@ -303,7 +303,7 @@
       parameters: [
         { label: 'Organs Included', value: 'Liver, Stomach, Pancreas, Gallbladder, Spleen, Intestines, Kidneys' },
         { label: 'Metabolic Panel', value: 'BMP / CMP Ready' },
-        { label: 'Fasting Glucose', value: '94 mg/dL (Demo)' },
+        { label: 'Fasting Glucose', value: '94 mg/dL (Illustrative)' },
         { label: 'AI Explainability', value: 'SHAP / LIME' }
       ],
       details: [
@@ -323,7 +323,7 @@
       parameters: [
         { label: 'BP Cuff Site', value: 'Brachial Artery' },
         { label: 'PPG Fingertip', value: 'MAX30102 Sensor' },
-        { label: 'Temp Probe', value: '36.6 °C (Demo)' },
+        { label: 'Temp Probe', value: '36.6 °C (Illustrative)' },
         { label: 'Motor Tracts', value: 'Brachial Plexus' }
       ],
       details: [
@@ -341,13 +341,13 @@
       functionDesc:
         'Weight-bearing lower limbs powered by femoral-tibial skeletal leverage, sciatic innervation, and deep venous return.',
       parameters: [
-        { label: 'Daily Mobility', value: '7,840 Steps (Demo)' },
+        { label: 'Daily Mobility', value: '7,840 Steps (Illustrative)' },
         { label: 'Sciatic Conduit', value: 'Nervous Layer' },
-        { label: 'Perfusion Index', value: 'Nominal (Demo)' },
+        { label: 'Perfusion Index', value: 'Nominal (Illustrative)' },
         { label: 'Skeletal Alignment', value: 'Femur + Tibia' }
       ],
       details: [
-        'Demonstrates full head-to-feet holographic anatomy with skeletal and sciatic nerve layers.',
+        'Shows full head-to-feet holographic anatomy with skeletal and sciatic nerve layers.',
         'Supports activity, recovery, and peripheral circulation awareness.'
       ],
       modules: ['Q-HEALTH MONITOR', 'Q-RISK ENGINE'],

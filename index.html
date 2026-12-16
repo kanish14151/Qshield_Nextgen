@@ -155,13 +155,13 @@
           </div>
 
           <div class="hero-floating-card hero-fc-heart float-subtle" style="animation-delay:-1.4s;" data-hero-focus="heart" title="Focus Heart (Q-HEART)">
-            <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--rose);">Q-HEART • DEMO</div>
+            <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--rose);">Q-HEART • SIMULATED</div>
             <div style="font-weight:600;">72 BPM | HRV 48 ms</div>
             <div style="font-size:0.7rem;color:var(--text-secondary);">Click to zoom Heart</div>
           </div>
 
           <div class="hero-floating-card hero-fc-respira float-subtle" style="animation-delay:-2.6s;" data-hero-focus="lungs" title="Focus Lungs (Q-RESPIRA)">
-            <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--cyan);">Q-RESPIRA • DEMO</div>
+            <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--cyan);">Q-RESPIRA • SIMULATED</div>
             <div style="font-weight:600;">SpO2 98.4% | 15 br/min</div>
             <div style="font-size:0.7rem;color:var(--text-secondary);">Click to zoom Lungs</div>
           </div>
@@ -358,54 +358,31 @@
         <p class="section-subtitle">Each module provides an interactive dedicated console designed for clean backend API integration.</p>
       </div>
 
-      <div class="modules-grid">
-        <article class="module-card reveal-up">
-          <div class="module-3d-preview"></div>
-          <div class="module-code">MODULE 01 // TELEMETRY</div>
-          <h3>Q-HEALTH MONITOR</h3>
-          <p>Physiological measurements, MAX30102/AD8232 sensor ingestion, heartbeat tracking, and signal quality checks.</p>
-          <a href="heartbeat.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
-        </article>
-
-        <article class="module-card reveal-up">
-          <div class="module-3d-preview"></div>
-          <div class="module-code">MODULE 02 // DOCUMENT OCR</div>
-          <h3>Q-REPORT INTELLIGENCE</h3>
-          <p>Drag-and-drop PDF and image upload, 3D document scanner, OCR extraction status, and lab reference range parsing.</p>
-          <a href="reports.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
-        </article>
-
-        <article class="module-card reveal-up">
-          <div class="module-3d-preview"></div>
-          <div class="module-code">MODULE 03 // HYBRID QML</div>
-          <h3>HYBRID Q-ML ENGINE</h3>
-          <p>Classical machine learning benchmarked alongside simulated VQC and Quantum Kernel feature-encoding experiments.</p>
-          <a href="quantum-ai.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
-        </article>
-
-        <article class="module-card reveal-up">
-          <div class="module-3d-preview"></div>
-          <div class="module-code">MODULE 04 // TRANSPARENCY</div>
-          <h3>Q-EXPLAIN AI</h3>
-          <p>SHAP global and LIME local surrogate explanations showing positive and negative biomarker contributions.</p>
-          <a href="explain-ai.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
-        </article>
-
-        <article class="module-card reveal-up">
-          <div class="module-3d-preview"></div>
-          <div class="module-code">MODULE 05 // CALIBRATED SAFETY</div>
-          <h3>Q-RISK ENGINE</h3>
-          <p>Validated model risk estimation with input quality scores, uncertainty bounds, and clinical escalation thresholds.</p>
-          <a href="risk-engine.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
-        </article>
-
-        <article class="module-card reveal-up">
+      <div class="module-directory">
+        <article class="module-card module-card-standalone reveal-up">
           <div class="module-3d-preview"></div>
           <div class="module-code">MODULE 06 // CONVERSATIONAL AI</div>
           <h3>Q-CARE ASSISTANT</h3>
           <p>Holographic AI healthcare guide with voice input, text-to-speech, safe first-aid info, and emergency escalation.</p>
-          <a href="chatbot.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+          <a href="chatbot.html" class="btn btn-primary btn-sm">Open Q-Care Assistant <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
         </article>
+        <div class="module-list-wrap reveal-up">
+          <h3 class="module-list-title">Other platform modules</h3>
+          <ul class="module-list">
+            <li><a href="heartbeat.html"><span class="module-list-number">01</span><span><strong>Q-Health Monitor</strong><small>Sensor telemetry, heartbeat tracking, and signal quality.</small></span><i data-lucide="arrow-up-right"></i></a></li>
+            <li><a href="reports.html"><span class="module-list-number">02</span><span><strong>Q-Report Intelligence</strong><small>Upload reports, extract text, and review lab ranges.</small></span><i data-lucide="arrow-up-right"></i></a></li>
+            <li><a href="quantum-ai.html"><span class="module-list-number">03</span><span><strong>Hybrid Q-ML Engine</strong><small>Classical benchmarks and simulated quantum experiments.</small></span><i data-lucide="arrow-up-right"></i></a></li>
+            <li><a href="explain-ai.html"><span class="module-list-number">04</span><span><strong>Q-Explain AI</strong><small>Explore SHAP and LIME biomarker contributions.</small></span><i data-lucide="arrow-up-right"></i></a></li>
+            <li><a href="risk-engine.html"><span class="module-list-number">05</span><span><strong>Q-Risk Engine</strong><small>Review simulated risk estimates and uncertainty bounds.</small></span><i data-lucide="arrow-up-right"></i></a></li>
+          </ul>
+          <h3 class="module-list-title module-topics-heading">Intelligence topics</h3>
+          <ul class="module-topic-list">
+            <li><span>Clinical Knowledge</span><small>Health education grounded in clinical concepts.</small></li>
+            <li><span>Predictive Analytics</span><small>Explore health patterns and estimated risks.</small></li>
+            <li><span>Personalized Care</span><small>Adapt guidance to a person’s context and needs.</small></li>
+            <li><span>Preventive Health</span><small>Support awareness of prevention and wellness.</small></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -424,7 +401,7 @@
       <div class="pipeline-stage reveal-up">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <span class="badge badge-emerald">MEASURED HARDWARE PATHWAY</span>
-          <span class="badge badge-amber">CURRENTLY DISPLAYING SIMULATED DEMO TELEMETRY</span>
+          <span class="badge badge-amber">SIMULATED TELEMETRY — NO HARDWARE CONNECTED</span>
         </div>
 
         <div class="pipeline-chain">
@@ -499,7 +476,7 @@
             </div>
           </a>
           <p style="font-size:0.84rem;color:var(--text-secondary);max-width:340px;">
-            Futuristic 3D Human Intelligence &amp; Hybrid Quantum AI Healthcare Platform prototype. Visuals and demo metrics are illustrative until paired with validated clinical APIs and sensors.
+            Futuristic 3D Human Intelligence &amp; Hybrid Quantum AI Healthcare Platform prototype. Visuals and simulated metrics are illustrative until paired with validated clinical APIs and sensors.
           </p>
         </div>
         <div class="footer-col">
@@ -531,7 +508,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Q-SHIELD X Research Prototype. Educational &amp; Demonstration Platform.</span>
+        <span>&copy; 2026 Q-SHIELD X Research Prototype. Educational Platform.</span>
         <span>Not a medical device. Always consult licensed clinicians for diagnosis or emergency care.</span>
       </div>
     </div>

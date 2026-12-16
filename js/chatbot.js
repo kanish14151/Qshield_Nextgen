@@ -212,16 +212,24 @@
       messagesEl.scrollTop = messagesEl.scrollHeight;
       if (avatar) avatar.speaking = true;
 
-      // Backend-ready hook (falls back cleanly to local safe responder when baseUrl is empty)
       let replyText = '';
       try {
         const res = await global.QX.api.request('/care/chat', {
           method: 'POST',
           body: JSON.stringify({ message: clean })
         });
-        replyText = res.ok && res.data?.reply ? res.data.reply : generateSafeReply(clean);
-      } catch (_) {
-        replyText = generateSafeReply(clean);
+        if (res.simulated) {
+          replyText = generateSafeReply(clean);
+        } else if (res.ok && typeof res.data?.reply === 'string' && res.data.reply.trim()) {
+          replyText = res.data.reply.trim();
+        } else {
+          throw new Error('The chat service returned no reply.');
+        }
+      } catch (error) {
+        console.error('Q-Care could not reach the live chat service.', error);
+        replyText = error instanceof Error && error.name === 'Error'
+          ? error.message
+          : 'Q-Care cannot reach the live AI service right now. Check the server configuration and try again.';
       }
 
       setTimeout(() => {

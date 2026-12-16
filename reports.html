@@ -58,9 +58,9 @@
         <div>
           <div class="eyebrow"><span class="dot"></span>Q-REPORT INTELLIGENCE // OCR &amp; LAB PARSER</div>
           <h1 class="section-title" style="margin-bottom:8px;">Medical Document Scanner &amp; Extraction</h1>
-          <p class="section-subtitle">Upload PDF or image lab reports to preview, simulate OCR structuring, and inspect reference ranges.</p>
+          <p class="section-subtitle">Upload a PDF or image health report for local text extraction and an AI-generated plain-language explanation.</p>
         </div>
-        <span class="badge badge-amber">CLIENT-SIDE PREVIEW + SIMULATED OCR</span>
+        <span class="badge badge-amber">LOCAL OCR + AI EXPLANATION</span>
       </div>
     </div>
   </section>
@@ -71,16 +71,26 @@
       <div style="display:flex;flex-direction:column;gap:20px;">
         <div class="panel-card">
           <div class="panel-header">
-            <h3>Upload Medical Document</h3>
-            <button type="button" id="loadSampleReportBtn" class="btn btn-secondary btn-sm">Load Sample Lab PDF</button>
+            <h3>Upload Health Report</h3>
           </div>
 
           <div id="reportDropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop PDF or image medical report here">
             <i data-lucide="upload-cloud" style="width:36px;height:36px;color:var(--cyan);margin:0 auto 10px;"></i>
             <p style="font-weight:600;margin-bottom:4px;">Drag &amp; drop PDF or Lab Image (PNG/JPG)</p>
-            <p style="font-size:0.8rem;color:var(--text-secondary);">Or click to browse local files — ready for backend OCR endpoint integration</p>
-            <input type="file" id="reportFileInput" accept=".pdf,image/*" hidden />
+            <p style="font-size:0.8rem;color:var(--text-secondary);">PDF, PNG, or JPEG; up to 15 MB. OCR runs in your browser.</p>
+            <input type="file" id="reportFileInput" accept=".pdf,application/pdf,image/png,image/jpeg" hidden />
           </div>
+
+          <p style="font-size:0.78rem;color:var(--text-secondary);margin:12px 0;">If you request an explanation, extracted text is sent to this app's server and Groq. This feature does not save report text. Remove identifiers you do not need to share.</p>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.8rem;color:var(--text-secondary);margin:12px 0;">
+            <input type="checkbox" id="reportAnalysisConsent" />
+            <span>I agree to send the extracted report text to Groq for an educational explanation.</span>
+          </label>
+          <button type="button" id="analyzeReportBtn" class="btn btn-primary btn-sm" disabled>Generate Report Summary</button>
+          <details id="reportTextReview" style="margin-top:12px;" hidden>
+            <summary style="cursor:pointer;color:var(--cyan);">Review extracted text before sending</summary>
+            <pre id="reportExtractedText" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:0.78rem;color:var(--text-secondary);"></pre>
+          </details>
 
           <!-- OCR Extraction Progress -->
           <div>
@@ -94,13 +104,13 @@
           <!-- Document Preview Box -->
           <div id="docPreviewBox" class="organ-section-box" style="min-height:110px;">
             <h4>DOCUMENT PREVIEW</h4>
-            <p id="docPreviewMeta">No file uploaded yet. Upload a PDF/image or click "Load Sample Lab PDF".</p>
+            <p id="docPreviewMeta">No file uploaded yet.</p>
             <img id="docPreviewImg" alt="Uploaded medical report preview" style="display:none;max-height:180px;margin-top:10px;border-radius:10px;border:1px solid var(--border-subtle);" />
           </div>
         </div>
 
         <div class="panel-card">
-          <div class="panel-header"><h3>Report History</h3><span class="badge badge-cyan" id="historyCountBadge">3 Stored</span></div>
+          <div class="panel-header"><h3>Current Session Scans</h3><span class="badge badge-cyan" id="historyCountBadge">0 This Session</span></div>
           <div id="reportHistoryList" style="display:flex;flex-direction:column;gap:8px;font-size:0.84rem;"></div>
         </div>
       </div>
@@ -116,34 +126,24 @@
         </div>
 
         <div class="panel-card">
-          <div class="panel-header">
-            <h3>Structured Medical Values</h3>
-            <a href="explain-ai.html" class="btn btn-ghost btn-sm">Analyze in Explain AI</a>
-          </div>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr><th>Biomarker</th><th>Value</th><th>Unit</th><th>Reference Range</th><th>Status</th></tr>
-              </thead>
-              <tbody id="extractedValuesBody">
-                <tr><td>Fasting Glucose</td><td>94</td><td>mg/dL</td><td>70 – 99</td><td><span class="badge badge-emerald">Optimal</span></td></tr>
-                <tr><td>LDL Cholesterol</td><td>108</td><td>mg/dL</td><td>&lt; 100</td><td><span class="badge badge-amber">Borderline</span></td></tr>
-                <tr><td>Serum Creatinine</td><td>0.92</td><td>mg/dL</td><td>0.74 – 1.35</td><td><span class="badge badge-emerald">Optimal</span></td></tr>
-                <tr><td>ALT (SGPT)</td><td>26</td><td>U/L</td><td>7 – 55</td><td><span class="badge badge-emerald">Optimal</span></td></tr>
-                <tr><td>TSH</td><td>2.1</td><td>mIU/L</td><td>0.4 – 4.0</td><td><span class="badge badge-emerald">Optimal</span></td></tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="panel-header"><h3>Report Summary &amp; Next Steps</h3></div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">Educational information only—not a diagnosis or treatment plan. Do not start, stop, or change medicine based on this summary.</p>
+          <p id="reportAnalysisStatus" role="status" aria-live="polite" style="font-size:0.84rem;color:var(--text-secondary);">Upload a report and review the extracted text to begin.</p>
+          <div id="reportAnalysisResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:0.88rem;line-height:1.6;" hidden></div>
         </div>
       </div>
     </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/reports.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      if (window.QX.reportAnalysisEnabled) return;
       // 1. 3D Holographic Document Scanner with Animated Scanning Beam
       const stage = document.getElementById('docScanner3D');
       let scanSpeed = 1.6;
@@ -221,9 +221,9 @@
       const historyBadge = document.getElementById('historyCountBadge');
 
       const reports = [
-        { name: 'Comprehensive_Metabolic_Demo.pdf', date: '2026-12-10', note: 'Glucose 94, Creatinine 0.92, ALT 26' },
-        { name: 'Lipid_Cardio_Panel_Demo.pdf', date: '2026-11-28', note: 'LDL 108 mg/dL (Borderline)' },
-        { name: 'Thyroid_Profile_Demo.jpg', date: '2026-11-02', note: 'TSH 2.1 mIU/L' }
+        { name: 'Comprehensive_Metabolic_Sample.pdf', date: '2026-12-10', note: 'Glucose 94, Creatinine 0.92, ALT 26' },
+        { name: 'Lipid_Cardio_Panel_Sample.pdf', date: '2026-11-28', note: 'LDL 108 mg/dL (Borderline)' },
+        { name: 'Thyroid_Profile_Sample.jpg', date: '2026-11-02', note: 'TSH 2.1 mIU/L' }
       ];
 
       function renderHistory() {
@@ -257,7 +257,7 @@
           { p: 25, msg: 'OCR STATUS: PREPROCESSING DOCUMENT...' },
           { p: 60, msg: 'OCR STATUS: EXTRACTING BIOMARKER ENTITIES...' },
           { p: 90, msg: 'OCR STATUS: NORMALIZING UNITS & RANGES...' },
-          { p: 100, msg: 'OCR STATUS: EXTRACTION COMPLETE (DEMO)' }
+          { p: 100, msg: 'OCR STATUS: EXTRACTION COMPLETE (ILLUSTRATIVE)' }
         ];
         let i = 0;
         const timer = setInterval(() => {
@@ -272,7 +272,7 @@
             reports.unshift({
               name: fileName,
               date: new Date().toISOString().slice(0, 10),
-              note: '5 markers structured (Demo OCR)'
+              note: '5 markers structured (illustrative OCR)'
             });
             renderHistory();
             window.QX.toast('Document structured in Q-Report Intelligence');

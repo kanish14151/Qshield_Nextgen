@@ -14,20 +14,20 @@
 
   /**
    * Backend-ready API client scaffold.
-   * Currently returns structured demo payloads when no live API base URL is configured.
+   * Currently returns structured sample payloads when no live API base URL is configured.
    */
   const api = {
     baseUrl: '', // Set to e.g. 'https://api.qshieldx.local/v1' for live backend integration
     async request(endpoint, options = {}) {
       if (!this.baseUrl) {
-        return { ok: false, demoMode: true, endpoint, data: null };
+        return { ok: false, simulated: true, endpoint, data: null };
       }
       const res = await fetch(this.baseUrl + endpoint, {
         headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
         ...options
       });
       if (!res.ok) throw new Error(`API ${res.status}: ${res.statusText}`);
-      return { ok: true, demoMode: false, data: await res.json() };
+      return { ok: true, simulated: false, data: await res.json() };
     }
   };
 
@@ -191,7 +191,7 @@
         const authLinks = document.querySelectorAll('[data-auth-link]');
         authLinks.forEach((el) => {
           el.textContent = user.name ? user.name.split(' ')[0] : 'Profile';
-          el.title = `Signed in as ${user.email || 'Demo User'}`;
+          el.title = `Signed in as ${user.email || 'Guest User'}`;
         });
       }
     } catch (_) {

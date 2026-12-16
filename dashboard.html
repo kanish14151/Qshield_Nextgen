@@ -70,7 +70,7 @@
         <div class="patient-avatar">AR</div>
         <div>
           <div style="font-weight:600;font-size:0.92rem;">Aarav Rao</div>
-          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--cyan);">ID: QX-2026-0418 • DEMO</div>
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--cyan);">ID: QX-2026-0418 • SAMPLE PROFILE</div>
         </div>
       </div>
 
@@ -100,11 +100,11 @@
     <main class="dash-main">
       <div class="dash-topbar">
         <div>
-          <span class="badge badge-amber" style="margin-bottom:6px;">DEMO TELEMETRY MODE — NO LIVE HARDWARE CONNECTED</span>
+          <span class="badge badge-amber" style="margin-bottom:6px;">SIMULATED TELEMETRY — NO LIVE HARDWARE CONNECTED</span>
           <h1 style="font-size:1.65rem;">Patient Health Intelligence Console</h1>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" id="toggleDemoStreamBtn" class="btn btn-secondary btn-sm">Pause Demo Stream</button>
+          <button type="button" id="toggleTelemetryStreamBtn" class="btn btn-secondary btn-sm">Pause Telemetry</button>
           <a href="reports.html" class="btn btn-primary btn-sm">Upload Medical Report</a>
         </div>
       </div>
@@ -114,17 +114,17 @@
         <div class="kpi-card">
           <div class="kpi-top"><span>Heart Rate (MAX30102 Sim)</span><i data-lucide="heart-pulse" style="width:18px;height:18px;color:var(--rose);"></i></div>
           <div class="kpi-value" id="kpiHeartRate">72 BPM</div>
-          <div class="kpi-meta"><span>Resting Baseline</span><span class="badge badge-emerald">DEMO</span></div>
+          <div class="kpi-meta"><span>Resting Baseline</span><span class="badge badge-emerald">SIMULATED</span></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span>Oxygen Saturation</span><i data-lucide="wind" style="width:18px;height:18px;color:var(--cyan);"></i></div>
           <div class="kpi-value" id="kpiSpO2">98.4%</div>
-          <div class="kpi-meta"><span>Optical SpO2</span><span class="badge badge-cyan">DEMO</span></div>
+          <div class="kpi-meta"><span>Optical SpO2</span><span class="badge badge-cyan">SIMULATED</span></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span>HRV (RMSSD)</span><i data-lucide="activity" style="width:18px;height:18px;color:var(--quantum-purple);"></i></div>
           <div class="kpi-value" id="kpiHrv">48 ms</div>
-          <div class="kpi-meta"><span>AD8232 Lead Ready</span><span class="badge badge-purple">DEMO</span></div>
+          <div class="kpi-meta"><span>AD8232 Lead Ready</span><span class="badge badge-purple">SIMULATED</span></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span>Q-Risk Composite</span><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--emerald);"></i></div>
@@ -133,30 +133,57 @@
         </div>
       </section>
 
-      <!-- Charts + Mini 3D Human Body -->
-      <section class="dash-grid-2">
+      <!-- Health Details Collector -->
+      <section class="dash-detail-section">
         <div class="panel-card">
           <div class="panel-header">
-            <h3>Heartbeat &amp; HRV Telemetry Trend</h3>
-            <a href="heartbeat.html" class="btn btn-ghost btn-sm">Open Q-Heart</a>
+            <h3>Health Details Collector</h3>
+            <span class="badge badge-cyan">MYSQL</span>
           </div>
-          <div class="chart-box"><canvas id="dashHeartChart"></canvas></div>
-        </div>
-
-        <div class="panel-card">
-          <div class="panel-header">
-            <h3>3D Mini Human Twin</h3>
-            <span id="dashOrganFocusLabel" class="badge badge-cyan">Full Body Overview</span>
-          </div>
-          <div class="mini-body-canvas-wrap" id="dashMiniBodyStage"></div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="brain">Brain</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="heart">Heart</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="lungs">Lungs</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="liver">Liver</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="kidneys">Kidneys</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-dash-organ="reset">Reset</button>
-          </div>
+          <p class="detail-collector-intro">Add profile and health-history details to this local record.</p>
+          <form id="dashDetailsForm" class="detail-collector-form">
+            <div class="detail-form-grid">
+              <div class="form-group">
+                <label class="form-label" for="dashDetailsName">Full name</label>
+                <input class="form-control" id="dashDetailsName" name="name" type="text" maxlength="120" autocomplete="name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dashDetailsAge">Age</label>
+                <input class="form-control" id="dashDetailsAge" name="age" type="number" min="1" max="120" step="1" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dashDetailsGender">Gender</label>
+                <select class="form-control" id="dashDetailsGender" name="gender" required>
+                  <option value="">Select</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="non_binary">Non-binary</option>
+                  <option value="prefer_not_to_say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-group detail-form-wide">
+                <label class="form-label" for="dashDetailsConditions">Existing conditions</label>
+                <textarea class="form-control" id="dashDetailsConditions" name="conditions" rows="3" maxlength="2000"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dashDetailsAllergies">Allergies</label>
+                <textarea class="form-control" id="dashDetailsAllergies" name="allergies" rows="3" maxlength="2000"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dashDetailsMedications">Medications</label>
+                <textarea class="form-control" id="dashDetailsMedications" name="medications" rows="3" maxlength="2000"></textarea>
+              </div>
+            </div>
+            <label class="detail-consent">
+              <input type="checkbox" name="consent" required />
+              <span>I understand these details are saved in MySQL. I will use fictitious information only.</span>
+            </label>
+            <p class="detail-collector-warning">This prototype has no account authentication or encryption. Do not enter real personal or health information.</p>
+            <div class="detail-submit-row">
+              <p id="dashDetailsStatus" class="detail-status" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn btn-primary">Save details to MySQL</button>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -185,7 +212,7 @@
               <span class="badge badge-purple">Simulated</span>
             </div>
             <div class="organ-param-box" style="display:flex;justify-content:space-between;align-items:center;">
-              <div><strong>Validated BP Cuff</strong><div style="font-size:0.74rem;color:var(--text-secondary);">Last Demo: 118/76 mmHg</div></div>
+              <div><strong>Validated BP Cuff</strong><div style="font-size:0.74rem;color:var(--text-secondary);">Illustrative reading: 118/76 mmHg</div></div>
               <span class="badge badge-emerald">Synced</span>
             </div>
           </div>
@@ -198,11 +225,11 @@
           </div>
           <div class="notification-item">
             <strong>OCR Lab Sync Complete</strong>
-            <div style="color:var(--text-secondary);font-size:0.76rem;">Lipid &amp; CBC demo panel parsed (LDL 108 mg/dL).</div>
+            <div style="color:var(--text-secondary);font-size:0.76rem;">Illustrative lipid &amp; CBC panel parsed (LDL 108 mg/dL).</div>
           </div>
           <div class="notification-item warn">
             <strong>Explain AI Note</strong>
-            <div style="color:var(--text-secondary);font-size:0.76rem;">LDL slightly elevated contribution (+0.09 SHAP in demo model).</div>
+            <div style="color:var(--text-secondary);font-size:0.76rem;">LDL slightly elevated contribution (+0.09 SHAP in simulated model).</div>
           </div>
           <div class="notification-item">
             <strong>Cardiology Tele-Slot Open</strong>
@@ -215,7 +242,7 @@
       <section class="dash-grid-2">
         <div class="panel-card">
           <div class="panel-header">
-            <h3>Medical Report History (Demo)</h3>
+            <h3>Medical Report History (Sample)</h3>
             <a href="reports.html" class="btn btn-secondary btn-sm">Upload New</a>
           </div>
           <div class="data-table-wrap">
@@ -224,9 +251,9 @@
                 <tr><th>Document</th><th>Date</th><th>Markers</th><th>Status</th></tr>
               </thead>
               <tbody>
-                <tr><td>Comprehensive_Metabolic_Demo.pdf</td><td>2026-12-10</td><td>Glucose, eGFR, ALT</td><td><span class="badge badge-emerald">Parsed</span></td></tr>
-                <tr><td>Lipid_Cardio_Panel_Demo.pdf</td><td>2026-11-28</td><td>LDL, HDL, Triglycerides</td><td><span class="badge badge-amber">1 Borderline</span></td></tr>
-                <tr><td>Thyroid_Profile_Demo.jpg</td><td>2026-11-02</td><td>TSH, Free T4</td><td><span class="badge badge-emerald">Parsed</span></td></tr>
+                <tr><td>Comprehensive_Metabolic_Sample.pdf</td><td>2026-12-10</td><td>Glucose, eGFR, ALT</td><td><span class="badge badge-emerald">Parsed</span></td></tr>
+                <tr><td>Lipid_Cardio_Panel_Sample.pdf</td><td>2026-11-28</td><td>LDL, HDL, Triglycerides</td><td><span class="badge badge-amber">1 Borderline</span></td></tr>
+                <tr><td>Thyroid_Profile_Sample.jpg</td><td>2026-11-02</td><td>TSH, Free T4</td><td><span class="badge badge-emerald">Parsed</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -248,12 +275,9 @@
     </main>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/three-scene.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/dashboard.js"></script>
 </body>

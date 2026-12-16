@@ -61,10 +61,10 @@
           <p class="section-subtitle">Inspect how individual physiological and lab features influence simulated Q-Risk predictions.</p>
         </div>
         <div style="display:flex;gap:10px;align-items:center;">
-          <select id="explainCaseSelect" class="form-control" style="width:240px;" aria-label="Select Simulated Case">
-            <option value="baseline">Case A: Baseline Healthy (Demo)</option>
-            <option value="stress">Case B: Elevated HR &amp; Low HRV (Demo)</option>
-            <option value="metabolic">Case C: Borderline Lipid/Glucose (Demo)</option>
+          <select id="explainCaseSelect" class="form-control" style="width:240px;" aria-label="Select example case">
+            <option value="baseline">Case A: Baseline Healthy</option>
+            <option value="stress">Case B: Elevated HR &amp; Low HRV</option>
+            <option value="metabolic">Case C: Borderline Lipid/Glucose</option>
           </select>
           <a href="risk-engine.html" class="btn btn-secondary btn-sm">Open Q-Risk</a>
         </div>
@@ -75,7 +75,7 @@
   <main class="container" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:24px;">
     <div class="disclaimer-banner">
       <i data-lucide="alert-circle" style="width:18px;height:18px;flex-shrink:0;"></i>
-      <span><strong>Simulated Explainability Examples:</strong> SHAP and LIME values shown below demonstrate post-hoc attribution structure when real backend model outputs are unavailable. Feature attributions reflect correlations in the model, not causal medical proof.</span>
+      <span><strong>Simulated Explainability Examples:</strong> SHAP and LIME values illustrate post-hoc attribution structure when real backend model outputs are unavailable. Feature attributions reflect correlations in the model, not causal medical proof.</span>
     </div>
 
     <div class="two-col-console" style="padding:0;">
@@ -100,7 +100,7 @@
       <div class="panel-card">
         <h3>Plain-Language Model Explanation</h3>
         <p id="explainNarrative" style="font-size:0.9rem;color:var(--text-secondary);">
-          In Case A (Baseline Demo), higher HRV (48 ms) and controlled blood pressure (118/76 mmHg) push the simulated cardiovascular risk index downward, while borderline LDL (108 mg/dL) adds a minor positive contribution (+0.09).
+          In Case A (Baseline Scenario), higher HRV (48 ms) and controlled blood pressure (118/76 mmHg) push the simulated cardiovascular risk index downward, while borderline LDL (108 mg/dL) adds a minor positive contribution (+0.09).
         </p>
       </div>
       <div class="panel-card">
@@ -128,17 +128,17 @@
         baseline: {
           shap: [-0.08, -0.14, -0.11, -0.05, 0.09, -0.07],
           lime: [-0.22, -0.19, -0.15, 0.12, -0.09],
-          text: 'In Case A (Baseline Demo), higher HRV (48 ms) and controlled blood pressure (118/76 mmHg) push the simulated risk index downward, while borderline LDL (108 mg/dL) adds a minor positive contribution (+0.09).'
+          text: 'In Case A (Baseline Scenario), higher HRV (48 ms) and controlled blood pressure (118/76 mmHg) push the simulated risk index downward, while borderline LDL (108 mg/dL) adds a minor positive contribution (+0.09).'
         },
         stress: {
           shap: [0.21, 0.26, 0.08, -0.03, 0.05, -0.04],
           lime: [0.28, 0.16, -0.11, 0.08, 0.19],
-          text: 'In Case B (Elevated HR & Low HRV Demo), elevated resting heart rate (+0.21) and reduced HRV (+0.26) dominate upward simulated risk attribution, indicating autonomic strain or noisy PPG signal quality.'
+          text: 'In Case B (Elevated HR & Low HRV Scenario), elevated resting heart rate (+0.21) and reduced HRV (+0.26) dominate upward simulated risk attribution, indicating autonomic strain or noisy PPG signal quality.'
         },
         metabolic: {
           shap: [-0.04, -0.06, 0.14, 0.24, 0.22, -0.05],
           lime: [-0.08, 0.18, -0.12, 0.27, -0.05],
-          text: 'In Case C (Borderline Metabolic Demo), fasting glucose (+0.24) and LDL cholesterol (+0.22) drive positive SHAP attribution, recommending clinical lipid/HbA1c review.'
+          text: 'In Case C (Borderline Metabolic Scenario), fasting glucose (+0.24) and LDL cholesterol (+0.22) drive positive SHAP attribution, recommending clinical lipid/HbA1c review.'
         }
       };
 

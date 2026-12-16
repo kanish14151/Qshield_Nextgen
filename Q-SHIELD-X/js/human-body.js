@@ -73,7 +73,7 @@
           </div>
           <div class="disclaimer-banner">
             <i data-lucide="info" style="width:18px;height:18px;flex-shrink:0;"></i>
-            <span>Illustrative 3D procedural anatomy & demo telemetry. Not a substitute for medical imaging or clinical diagnosis.</span>
+            <span>Illustrative 3D procedural anatomy & simulated telemetry. Not a substitute for medical imaging or clinical diagnosis.</span>
           </div>
         `;
         global.QX.refreshIcons(infoPanelEl);

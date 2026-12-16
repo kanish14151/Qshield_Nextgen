@@ -33,7 +33,7 @@
         }
       }
     } catch (error) {
-      console.error('Unable to read the signed-in demo profile.', error);
+      console.error('Unable to read the signed-in profile.', error);
       global.QX.toast('Your profile could not be read. Sign in again to manage saved conditions.', 'warn');
     }
 
@@ -73,7 +73,7 @@
             <h4>MY HEALTH CONDITIONS</h4>
             <p>Sign in or create an account to record an existing diagnosis for a selected body area.</p>
             <a class="btn btn-primary condition-auth-link" href="login.html">Sign in / Register</a>
-            <p class="condition-storage-note">Demo records are stored in this browser only. Do not enter information you need to keep private.</p>
+            <p class="condition-storage-note">Sample records are stored in this browser only. Do not enter information you need to keep private.</p>
           </div>
         `;
       }
@@ -121,7 +121,7 @@
               <button type="submit" class="btn btn-primary" id="conditionSubmitBtn">Save condition</button>
             </form>
           ` : ''}
-          <p class="condition-storage-note">Demo records are stored in this browser only and are not sent to a healthcare provider. Do not enter information you need to keep private.</p>
+          <p class="condition-storage-note">Sample records are stored in this browser only and are not sent to a healthcare provider. Do not enter information you need to keep private.</p>
         </div>
       `;
     }

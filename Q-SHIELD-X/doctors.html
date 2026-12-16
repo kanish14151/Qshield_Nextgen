@@ -57,7 +57,7 @@
       <div class="page-hero-row">
         <div>
           <div class="eyebrow"><span class="dot"></span>CLINICAL NETWORK // SPECIALIST DISCOVERY</div>
-          <h1 class="section-title" style="margin-bottom:8px;">Verified Specialist Directory (Demo)</h1>
+          <h1 class="section-title" style="margin-bottom:8px;">Specialist Directory (Sample Listings)</h1>
           <p class="section-subtitle">Connect Q-Risk escalations and OCR report summaries with board-certified specialists.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -118,7 +118,7 @@
               <div class="organ-param-lbl">${window.QX.escapeHtml(d.mode)}</div>
               <div style="font-size:0.86rem;color:#6ee7b7;font-weight:600;">Next Slot: ${window.QX.escapeHtml(d.slot)}</div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm book-doc-btn" data-doc="${window.QX.escapeHtml(d.name)}">Request Demo Consult</button>
+            <button type="button" class="btn btn-primary btn-sm book-doc-btn" data-doc="${window.QX.escapeHtml(d.name)}">Request Sample Consult</button>
           </article>
         `
           )
@@ -126,7 +126,7 @@
 
         grid.querySelectorAll('.book-doc-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            window.QX.toast(`Consult request queued for ${btn.dataset.doc} (Demo)`);
+            window.QX.toast(`Sample consult request queued for ${btn.dataset.doc}`);
           });
         });
       }

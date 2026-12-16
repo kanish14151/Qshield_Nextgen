@@ -14,20 +14,25 @@
 
   /**
    * Backend-ready API client scaffold.
-   * Currently returns structured demo payloads when no live API base URL is configured.
+   * Currently returns structured sample payloads when no live API base URL is configured.
    */
   const api = {
-    baseUrl: '', // Set to e.g. 'https://api.qshieldx.local/v1' for live backend integration
+    baseUrl: '/api', // Provider API keys belong on the backend, never in browser code.
     async request(endpoint, options = {}) {
       if (!this.baseUrl) {
-        return { ok: false, demoMode: true, endpoint, data: null };
+        return { ok: false, simulated: true, endpoint, data: null };
       }
       const res = await fetch(this.baseUrl + endpoint, {
         headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
         ...options
       });
-      if (!res.ok) throw new Error(`API ${res.status}: ${res.statusText}`);
-      return { ok: true, demoMode: false, data: await res.json() };
+      if (!res.ok) {
+        const error = await res.json().catch(() => null);
+        throw new Error(
+          typeof error?.error === 'string' ? error.error : `API ${res.status}: ${res.statusText}`
+        );
+      }
+      return { ok: true, simulated: false, data: await res.json() };
     }
   };
 
@@ -66,6 +71,66 @@
     if (global.lucide && typeof global.lucide.createIcons === 'function') {
       global.lucide.createIcons({ root });
     }
+  }
+
+  // Google Website Translator handles the full page, including content generated
+  // after load. The choice is stored by Google's translation cookie across pages.
+  function initLanguageControl() {
+    if (document.getElementById('qx-language-control')) return;
+    const control = document.createElement('label');
+    control.id = 'qx-language-control';
+    control.className = 'qx-language-control';
+    control.title = 'Translations use Google Translate. Page text may be processed by Google.';
+    control.innerHTML = '<span aria-hidden="true">文</span><span class="qx-language-label">Language</span><select aria-label="Choose display language"><option value="en">English</option></select>';
+    const host = document.querySelector('.nav-actions') || document.querySelector('.nav-inner') || document.body;
+    host.appendChild(control);
+    const select = control.querySelector('select');
+    select.addEventListener('change', () => {
+      if (select.value === 'en') {
+        document.cookie = 'googtrans=;path=/;max-age=0';
+        document.cookie = 'googtrans=;path=/;domain=' + location.hostname + ';max-age=0';
+        location.reload();
+        return;
+      }
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = select.value;
+        combo.dispatchEvent(new Event('change'));
+      } else {
+        document.cookie = `googtrans=/en/${select.value};path=/;max-age=31536000`;
+        location.reload();
+      }
+    });
+    global.googleTranslateElementInit = () => {
+      new global.google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false
+      }, 'qx-google-translate');
+      // Use Google's complete language catalog, not a hand-picked subset.
+      let attempts = 0;
+      const syncLanguages = setInterval(() => {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo && combo.options.length > 1) {
+          const selected = /googtrans=\/en\/([^;]+)/.exec(document.cookie)?.[1] || 'en';
+          select.replaceChildren(new Option('English', 'en'));
+          Array.from(combo.options).forEach((option) => {
+            if (option.value && option.value !== 'en') {
+              select.add(new Option(option.textContent, option.value));
+            }
+          });
+          select.value = selected;
+          clearInterval(syncLanguages);
+        } else if (++attempts >= 50) clearInterval(syncLanguages);
+      }, 200);
+    };
+    const mount = document.createElement('div');
+    mount.id = 'qx-google-translate';
+    mount.hidden = true;
+    document.body.appendChild(mount);
+    const script = document.createElement('script');
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    script.async = true;
+    document.head.appendChild(script);
   }
 
   function isWebGLAvailable() {
@@ -133,6 +198,21 @@
       window.addEventListener('scroll', onScroll, { passive: true });
     }
 
+    // Q-Care is a first-class, standalone module in the primary navigation.
+    const navLinks = document.querySelector('.nav-links');
+    if (navLinks && !navLinks.querySelector(':scope > li > a[href="chatbot.html"]')) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = 'chatbot.html';
+      link.textContent = 'Q-Care Assistant';
+      item.appendChild(link);
+      const modules = navLinks.querySelector('.nav-dropdown');
+      navLinks.insertBefore(item, modules || null);
+    }
+    navLinks?.querySelectorAll('.nav-dropdown-menu a[href="chatbot.html"]').forEach((link) => {
+      link.parentElement.remove();
+    });
+
     // Active link highlighting
     const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     document.querySelectorAll('.nav-links a, .nav-dropdown-menu a, .mobile-drawer a').forEach((link) => {
@@ -191,7 +271,7 @@
         const authLinks = document.querySelectorAll('[data-auth-link]');
         authLinks.forEach((el) => {
           el.textContent = user.name ? user.name.split(' ')[0] : 'Profile';
-          el.title = `Signed in as ${user.email || 'Demo User'}`;
+          el.title = `Signed in as ${user.email || 'Guest User'}`;
         });
       }
     } catch (_) {
@@ -228,6 +308,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    initLanguageControl();
     initLoader();
     initNavbar();
     initRevealFallback();

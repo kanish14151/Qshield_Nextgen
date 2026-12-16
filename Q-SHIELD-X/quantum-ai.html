@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum AI &amp; Hybrid Q-ML Engine | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html">Q-Report Intelligence</a>
+            <a href="explain-ai.html">Q-Explain AI</a>
+            <a href="risk-engine.html">Q-Risk Engine</a>
+            <a href="chatbot.html">Q-Care Assistant</a>
+            <a href="doctors.html">Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a><a href="human-body.html">3D Human Body</a><a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a><a href="quantum-ai.html">Quantum AI</a><a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a><a href="risk-engine.html">Risk Engine</a><a href="chatbot.html">Q-Care</a><a href="doctors.html">Doctors</a>
+  </nav>
+
+  <section class="page-hero-band">
+    <div class="container">
+      <div class="page-hero-row">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>HYBRID Q-ML ENGINE // EXPERIMENTAL RESEARCH LAB</div>
+          <h1 class="section-title" style="margin-bottom:8px;">3D Quantum Intelligence Environment</h1>
+          <p class="section-subtitle">Interactive VQC &amp; Quantum Kernel visualization paired with transparent classical ML benchmarking.</p>
+        </div>
+        <span class="badge badge-purple">SIMULATED QUANTUM EXPERIMENTS ONLY</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:26px;">
+    <div class="disclaimer-banner">
+      <i data-lucide="flask-conical" style="width:18px;height:18px;flex-shrink:0;"></i>
+      <span><strong>Scientific Transparency:</strong> All VQC and Quantum Kernel outputs shown here are simulated experimental benchmarks. Quantum ML is an active research area and is not claimed to be automatically faster or more accurate than classical ML on tabular clinical datasets.</span>
+    </div>
+
+    <!-- 3D Quantum Environment + Controls -->
+    <div class="two-col-console" style="padding:0;">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>3D Qubit Lattice &amp; Circuit Rails</h3>
+          <span class="badge badge-cyan">4-Qubit Angle Encoding</span>
+        </div>
+        <div class="scanner-3d-stage" id="quantum3DStage" style="height:370px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <label style="font-size:0.84rem;color:var(--text-secondary);display:flex;align-items:center;gap:10px;">
+            <span>Ansatz Layers: <strong id="depthVal" style="color:var(--cyan);">2</strong></span>
+            <input type="range" id="ansatzDepth" min="1" max="5" value="2" style="accent-color:var(--cyan);" />
+          </label>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="runVqcBtn">Run Simulated VQC</button>
+            <button type="button" class="btn btn-purple btn-sm" id="runKernelBtn">Run Quantum Kernel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>Classical ML vs. Simulated QML Benchmark</h3>
+          <span class="badge badge-amber">Synthetic Benchmark</span>
+        </div>
+        <div class="chart-box" style="height:260px;"><canvas id="quantumCompareChart"></canvas></div>
+        <div id="quantumExpOutput" class="organ-section-box" style="margin-top:auto;">
+          <h4>EXPERIMENT LOG</h4>
+          <p id="quantumLogText">Ready. Select "Run Simulated VQC" or "Run Quantum Kernel" to inspect simulated circuit fidelity and feature separation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7-Stage Hybrid Quantum Pipeline -->
+    <section class="pipeline-stage">
+      <h3 style="margin-bottom:14px;">End-to-End Hybrid Intelligence Pipeline</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+        <div class="pipeline-node is-active"><div class="pipeline-node-icon"><i data-lucide="activity"></i></div><h4>1. Health Data</h4><p>Vitals &amp; OCR labs</p></div>
+        <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="sliders"></i></div><h4>2. Feature Extraction</h4><p>Normalized clinical vector</p></div>
+        <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="cpu"></i></div><h4>3. Classical ML</h4><p>Validated baseline score</p></div>
+        <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="git-branch"></i></div><h4>4. Quantum Encoding</h4><p>ZZFeatureMap angle map</p></div>
+        <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="atom"></i></div><h4>5. QML Experiment</h4><p>Simulated VQC / Kernel</p></div>
+        <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="layers"></i></div><h4>6. Hybrid Analysis</h4><p>Calibrated ensemble check</p></div>
+        <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="eye"></i></div><h4>7. Explainable AI</h4><p>SHAP &amp; LIME attribution</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/quantum-scene.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const qStage = document.getElementById('quantum3DStage');
+      const qScene = new window.QXQuantumScene(qStage, { mode: 'full', accent: 0x00f0ff });
+      const qChart = window.QXCharts.initQuantumChart();
+      const depthInput = document.getElementById('ansatzDepth');
+      const depthVal = document.getElementById('depthVal');
+      const logText = document.getElementById('quantumLogText');
+
+      depthInput.addEventListener('input', () => {
+        depthVal.textContent = depthInput.value;
+        qScene.setCircuitDepth(Number(depthInput.value));
+      });
+
+      document.getElementById('runVqcBtn').addEventListener('click', () => {
+        const d = Number(depthInput.value);
+        const auroc = (0.85 + d * 0.008).toFixed(3);
+        logText.textContent = `[SIMULATED VQC] Depth=${d} RealAmplitudes ansatz on 4 qubits -> Simulated AUROC=${auroc} vs Classical XGBoost 0.890. Note: Classical baseline remains primary production model.`;
+        if (qChart) {
+          qChart.data.datasets[1].data = [Number(auroc), 0.84, 0.89];
+          qChart.update();
+        }
+        window.QX.toast('Simulated VQC experiment completed');
+      });
+
+      document.getElementById('runKernelBtn').addEventListener('click', () => {
+        const d = Number(depthInput.value);
+        const auroc = (0.86 + Math.min(d, 4) * 0.009).toFixed(3);
+        logText.textContent = `[SIMULATED QUANTUM KERNEL] ZZFeatureMap pairwise state overlap matrix computed -> Simulated AUROC=${auroc}. Useful for small-sample kernel boundary experiments.`;
+        if (qChart) {
+          qChart.data.datasets[1].data = [Number(auroc), 0.85, 0.90];
+          qChart.update();
+        }
+        window.QX.toast('Simulated Quantum Kernel evaluation completed');
+      });
+    });
+  </script>
+</body>
+</html>

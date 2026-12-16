@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-Explain AI (SHAP &amp; LIME) | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html">Q-Report Intelligence</a>
+            <a href="explain-ai.html">Q-Explain AI</a>
+            <a href="risk-engine.html">Q-Risk Engine</a>
+            <a href="chatbot.html">Q-Care Assistant</a>
+            <a href="doctors.html">Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a><a href="human-body.html">3D Human Body</a><a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a><a href="quantum-ai.html">Quantum AI</a><a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a><a href="risk-engine.html">Risk Engine</a><a href="chatbot.html">Q-Care</a><a href="doctors.html">Doctors</a>
+  </nav>
+
+  <section class="page-hero-band">
+    <div class="container">
+      <div class="page-hero-row">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>Q-EXPLAIN AI // TRANSPARENT FEATURE ATTRIBUTION</div>
+          <h1 class="section-title" style="margin-bottom:8px;">SHAP &amp; LIME Model Explainability</h1>
+          <p class="section-subtitle">Inspect how individual physiological and lab features influence simulated Q-Risk predictions.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <select id="explainCaseSelect" class="form-control" style="width:240px;" aria-label="Select Simulated Case">
+            <option value="baseline">Case A: Baseline Healthy (Demo)</option>
+            <option value="stress">Case B: Elevated HR &amp; Low HRV (Demo)</option>
+            <option value="metabolic">Case C: Borderline Lipid/Glucose (Demo)</option>
+          </select>
+          <a href="risk-engine.html" class="btn btn-secondary btn-sm">Open Q-Risk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:24px;">
+    <div class="disclaimer-banner">
+      <i data-lucide="alert-circle" style="width:18px;height:18px;flex-shrink:0;"></i>
+      <span><strong>Simulated Explainability Examples:</strong> SHAP and LIME values shown below demonstrate post-hoc attribution structure when real backend model outputs are unavailable. Feature attributions reflect correlations in the model, not causal medical proof.</span>
+    </div>
+
+    <div class="two-col-console" style="padding:0;">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>SHAP Feature Contributions (Global / Instance)</h3>
+          <span class="badge badge-cyan">TreeSHAP Format</span>
+        </div>
+        <div class="chart-box" style="height:290px;"><canvas id="shapChart"></canvas></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>LIME Local Surrogate Weights</h3>
+          <span class="badge badge-purple">Local Linear Perturbation</span>
+        </div>
+        <div class="chart-box" style="height:290px;"><canvas id="limeChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="dash-grid-2" style="grid-template-columns:1fr 1fr;">
+      <div class="panel-card">
+        <h3>Plain-Language Model Explanation</h3>
+        <p id="explainNarrative" style="font-size:0.9rem;color:var(--text-secondary);">
+          In Case A (Baseline Demo), higher HRV (48 ms) and controlled blood pressure (118/76 mmHg) push the simulated cardiovascular risk index downward, while borderline LDL (108 mg/dL) adds a minor positive contribution (+0.09).
+        </p>
+      </div>
+      <div class="panel-card">
+        <h3>Model Limitations &amp; Guardrails</h3>
+        <ul style="padding-left:18px;font-size:0.86rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;">
+          <li>SHAP/LIME attributions depend on input sensor completeness and OCR accuracy.</li>
+          <li>Optical motion artifacts can temporarily depress HRV estimates without true pathology.</li>
+          <li>Never use automated feature scores to override clinician judgment.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const charts = window.QXCharts.initExplainCharts();
+      const sel = document.getElementById('explainCaseSelect');
+      const narrative = document.getElementById('explainNarrative');
+
+      const cases = {
+        baseline: {
+          shap: [-0.08, -0.14, -0.11, -0.05, 0.09, -0.07],
+          lime: [-0.22, -0.19, -0.15, 0.12, -0.09],
+          text: 'In Case A (Baseline Demo), higher HRV (48 ms) and controlled blood pressure (118/76 mmHg) push the simulated risk index downward, while borderline LDL (108 mg/dL) adds a minor positive contribution (+0.09).'
+        },
+        stress: {
+          shap: [0.21, 0.26, 0.08, -0.03, 0.05, -0.04],
+          lime: [0.28, 0.16, -0.11, 0.08, 0.19],
+          text: 'In Case B (Elevated HR & Low HRV Demo), elevated resting heart rate (+0.21) and reduced HRV (+0.26) dominate upward simulated risk attribution, indicating autonomic strain or noisy PPG signal quality.'
+        },
+        metabolic: {
+          shap: [-0.04, -0.06, 0.14, 0.24, 0.22, -0.05],
+          lime: [-0.08, 0.18, -0.12, 0.27, -0.05],
+          text: 'In Case C (Borderline Metabolic Demo), fasting glucose (+0.24) and LDL cholesterol (+0.22) drive positive SHAP attribution, recommending clinical lipid/HbA1c review.'
+        }
+      };
+
+      sel.addEventListener('change', () => {
+        const c = cases[sel.value];
+        if (!c) return;
+        narrative.textContent = c.text;
+        if (charts.shap) {
+          charts.shap.data.datasets[0].data = c.shap;
+          charts.shap.update();
+        }
+        if (charts.lime) {
+          charts.lime.data.datasets[0].data = c.lime;
+          charts.lime.update();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

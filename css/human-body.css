@@ -1,0 +1,437 @@
+/* ==========================================================================
+   Q-SHIELD X | 3D Holographic Human Body Explorer Styles
+   ========================================================================== */
+
+.explorer-shell {
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 300px 1fr 370px;
+  background: linear-gradient(180deg, #f8faf7, #eef2ed);
+}
+
+/* Left Accessible Organ Navigation Sidebar */
+.organ-nav-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border-right: 1px solid var(--border-subtle);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: calc(100vh - var(--nav-height));
+  overflow-y: auto;
+}
+
+.organ-nav-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+.organ-search {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  outline: none;
+}
+.organ-search:focus {
+  border-color: var(--cyan);
+}
+
+.organ-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.organ-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.organ-btn:hover {
+  background: rgba(7, 134, 108, 0.07);
+  border-color: rgba(7, 134, 108, 0.2);
+}
+.organ-btn.active {
+  background: rgba(7, 134, 108, 0.1);
+  border-color: var(--cyan);
+  box-shadow: 0 6px 18px rgba(7, 134, 108, 0.1);
+}
+.organ-btn-main {
+  display: flex;
+  flex-direction: column;
+}
+.organ-btn-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.organ-btn-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--cyan);
+}
+
+.layer-toggles {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.toggle-row input[type="checkbox"] {
+  accent-color: var(--cyan);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Center 3D Viewport */
+.human-viewport {
+  position: relative;
+  min-height: calc(100vh - var(--nav-height));
+  overflow: hidden;
+}
+
+.human-viewport canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hotspot-layer[hidden],
+.camera-dock[hidden],
+.return-full-body-btn[hidden] {
+  display: none !important;
+}
+
+.viewport-hud-top {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-pill {
+  pointer-events: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(4, 11, 26, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #f3f6ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Floating Return To Full Body Button */
+.return-full-body-btn {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 15;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0b9478, #08725f);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border: none;
+  box-shadow: 0 10px 28px rgba(7, 134, 108, 0.28);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s var(--ease-out-expo);
+}
+.return-full-body-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 3D Projected Anatomical Hotspots */
+.hotspot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.organ-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  background: rgba(3, 10, 25, 0.82);
+  border: 1px solid rgba(7, 134, 108, 0.55);
+  border-radius: 999px;
+  padding: 4px 10px 4px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: #f3f6ff;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap;
+}
+.organ-hotspot:hover,
+.organ-hotspot.active {
+  background: rgba(7, 134, 108, 0.48);
+  border-color: var(--cyan);
+  color: #fff;
+  transform: translate(-50%, -50%) scale(1.08);
+  z-index: 12;
+}
+.hotspot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+/* Bottom Camera & Mode Control Dock */
+.camera-dock {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(4, 11, 26, 0.86);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-cyan);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 3px;
+}
+
+.dock-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d3deeb;
+  font-size: 0;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.dock-btn:hover,
+.dock-btn.active {
+  color: #8be4c5;
+  background: rgba(7, 134, 108, 0.22);
+  border-color: rgba(7, 134, 108, 0.38);
+}
+
+/* Right Organ Intelligence Info Panel */
+.organ-info-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border-left: 1px solid var(--border-subtle);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: calc(100vh - var(--nav-height));
+  overflow-y: auto;
+}
+
+.organ-header-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(7, 134, 108, 0.08), rgba(55, 124, 154, 0.07));
+  border: 1px solid var(--border-cyan);
+}
+.organ-module-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+.organ-header-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.organ-param-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.organ-param-box {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8faf7;
+  border: 1px solid var(--border-subtle);
+}
+.organ-param-lbl {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.organ-param-val {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.organ-section-box {
+  padding: 15px;
+  border-radius: 14px;
+  background: #f8faf7;
+  border: 1px solid var(--border-subtle);
+}
+.organ-section-box h4 {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+.organ-section-box p,
+.organ-section-box li {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+.organ-section-box ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.condition-record-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.condition-record-section h4,
+.condition-record-section p {
+  margin: 0;
+}
+.condition-record-list {
+  padding: 0 !important;
+  list-style: none;
+}
+.condition-record-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.condition-record-item span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.condition-edit-btn,
+.condition-remove-btn {
+  border: 0;
+  padding: 4px 6px;
+  background: transparent;
+  color: var(--cyan);
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.condition-remove-btn {
+  color: #b54747;
+}
+.condition-record-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.condition-record-form > label {
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.condition-record-form > input[type="text"] {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.84rem;
+}
+.condition-confirm-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-secondary) !important;
+  font-weight: 400 !important;
+  line-height: 1.45;
+}
+.condition-confirm-label input {
+  margin-top: 3px;
+  accent-color: var(--cyan);
+}
+.condition-auth-link {
+  align-self: flex-start;
+}
+.condition-storage-note {
+  font-size: 0.74rem !important;
+  line-height: 1.45;
+}
+
+/* Fullscreen explorer mode */
+.explorer-shell.is-fullscreen .organ-nav-panel {
+  display: none;
+}
+.explorer-shell.is-fullscreen {
+  grid-template-columns: 1fr 370px;
+}

@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Q-SHIELD X | Patient Dashboard & Module Consoles
+   ========================================================================== */
+
+.dash-shell {
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.dash-sidebar {
+  background: rgba(4, 10, 24, 0.92);
+  border-right: 1px solid var(--border-subtle);
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  overflow-y: auto;
+}
+
+.patient-mini-card {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(0, 240, 255, 0.09), rgba(139, 92, 246, 0.09));
+  border: 1px solid var(--border-cyan);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.patient-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--cyan), var(--electric-blue));
+  color: #020611;
+  font-family: var(--font-display);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dash-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dash-nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding: 0 10px 4px;
+}
+.dash-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+.dash-nav-link:hover,
+.dash-nav-link.active {
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--cyan);
+}
+
+.dash-main {
+  padding: 26px 28px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dash-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(7, 16, 36, 0.8);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--transition-fast);
+}
+.kpi-card:hover {
+  border-color: var(--border-cyan);
+}
+.kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #fff;
+}
+.kpi-meta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Dashboard Main Grid */
+.dash-grid-2 {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 20px;
+}
+.dash-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.panel-card {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: rgba(7, 16, 36, 0.82);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.panel-header h3 {
+  font-size: 1rem;
+}
+
+.chart-box {
+  position: relative;
+  height: 245px;
+  width: 100%;
+}
+
+.mini-body-canvas-wrap {
+  position: relative;
+  height: 310px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.1), rgba(2, 7, 18, 0.94));
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  overflow: hidden;
+}
+
+.notification-item {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--cyan);
+  font-size: 0.82rem;
+}
+.notification-item.warn {
+  border-left-color: var(--amber);
+}
+.notification-item.alert {
+  border-left-color: var(--crimson);
+}
+
+/* Reports / Scanner / Chatbot Shared Layouts */
+.two-col-console {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 24px;
+  padding: 28px 0 64px;
+}
+
+.dropzone {
+  border: 2px dashed rgba(0, 240, 255, 0.38);
+  border-radius: var(--radius-lg);
+  padding: 32px 20px;
+  text-align: center;
+  background: rgba(0, 240, 255, 0.03);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.dropzone.dragover,
+.dropzone:hover {
+  border-color: var(--cyan);
+  background: rgba(0, 240, 255, 0.09);
+}
+
+.scanner-3d-stage {
+  height: 290px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-cyan);
+  background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.1), rgba(2, 6, 17, 0.96));
+  position: relative;
+  overflow: hidden;
+}
+
+/* Chatbot UI */
+.chat-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+  padding: 26px 0 56px;
+}
+.chat-avatar-stage {
+  height: 310px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-cyan);
+  background: radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.12), rgba(3, 8, 22, 0.95));
+  position: relative;
+  overflow: hidden;
+}
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+  border-radius: var(--radius-lg);
+  background: rgba(7, 16, 36, 0.86);
+  border: 1px solid var(--border-cyan);
+  overflow: hidden;
+}
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.chat-msg {
+  max-width: 82%;
+  padding: 12px 16px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.chat-msg.bot {
+  align-self: flex-start;
+  background: rgba(15, 31, 66, 0.9);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.22), rgba(37, 99, 235, 0.35));
+  border: 1px solid rgba(0, 240, 255, 0.36);
+}
+.chat-input-bar {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(3, 9, 22, 0.92);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.emergency-escalation-box {
+  display: none;
+  padding: 14px 18px;
+  background: rgba(239, 68, 68, 0.16);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+  font-size: 0.85rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.emergency-escalation-box.visible {
+  display: flex;
+}

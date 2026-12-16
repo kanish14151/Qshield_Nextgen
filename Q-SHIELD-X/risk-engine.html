@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-Risk Engine | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html">Q-Report Intelligence</a>
+            <a href="explain-ai.html">Q-Explain AI</a>
+            <a href="risk-engine.html">Q-Risk Engine</a>
+            <a href="chatbot.html">Q-Care Assistant</a>
+            <a href="doctors.html">Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a><a href="human-body.html">3D Human Body</a><a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a><a href="quantum-ai.html">Quantum AI</a><a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a><a href="risk-engine.html">Risk Engine</a><a href="chatbot.html">Q-Care</a><a href="doctors.html">Doctors</a>
+  </nav>
+
+  <section class="page-hero-band">
+    <div class="container">
+      <div class="page-hero-row">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>Q-RISK ENGINE // CALIBRATED UNCERTAINTY &amp; ESCALATION</div>
+          <h1 class="section-title" style="margin-bottom:8px;">Risk Estimation, Quality &amp; Uncertainty</h1>
+          <p class="section-subtitle">Interactive risk simulator demonstrating input quality scoring, uncertainty bounds, and clinical escalation tiers.</p>
+        </div>
+        <a href="explain-ai.html" class="btn btn-secondary">Inspect SHAP / LIME</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:24px;">
+    <div class="two-col-console" style="padding:0;">
+      <!-- Interactive Parameter Inputs -->
+      <div class="panel-card">
+        <div class="panel-header"><h3>Simulated Input Parameters</h3><span class="badge badge-amber">DEMO SIMULATOR</span></div>
+        <div class="form-group">
+          <label class="form-label">Resting Heart Rate: <strong id="rHrLbl" style="color:var(--cyan);">72 BPM</strong></label>
+          <input type="range" id="rHr" min="50" max="130" value="72" style="accent-color:var(--cyan);" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Systolic Blood Pressure: <strong id="rBpLbl" style="color:var(--cyan);">118 mmHg</strong></label>
+          <input type="range" id="rBp" min="90" max="180" value="118" style="accent-color:var(--cyan);" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fasting Glucose: <strong id="rGluLbl" style="color:var(--cyan);">94 mg/dL</strong></label>
+          <input type="range" id="rGlu" min="65" max="200" value="94" style="accent-color:var(--cyan);" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sensor &amp; Lab Data Quality: <strong id="rQualLbl" style="color:var(--emerald);">96%</strong></label>
+          <input type="range" id="rQual" min="40" max="100" value="96" style="accent-color:var(--emerald);" />
+        </div>
+      </div>
+
+      <!-- Model Output, Uncertainty & Escalation -->
+      <div class="panel-card">
+        <div class="panel-header"><h3>Q-Risk Output Summary (Simulated)</h3><span id="rTierBadge" class="badge badge-emerald">LOW RISK</span></div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Risk Score</span></div>
+            <div class="kpi-value" id="rScoreOut">14%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Uncertainty</span></div>
+            <div class="kpi-value" id="rUncOut">±4%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Input Quality</span></div>
+            <div class="kpi-value" id="rQualOut">96%</div>
+          </div>
+        </div>
+        <div class="organ-section-box" id="rEscalationBox">
+          <h4>ESCALATION GUIDANCE</h4>
+          <p id="rEscalationText">Routine preventive monitoring. Continue standard lifestyle and scheduled annual lab checkups.</p>
+        </div>
+        <div class="chart-box" style="height:190px;"><canvas id="riskConfidenceChart"></canvas></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const riskChart = window.QXCharts.initRiskChart();
+      const hr = document.getElementById('rHr');
+      const bp = document.getElementById('rBp');
+      const glu = document.getElementById('rGlu');
+      const qual = document.getElementById('rQual');
+
+      function recalc() {
+        const vHr = Number(hr.value);
+        const vBp = Number(bp.value);
+        const vGlu = Number(glu.value);
+        const vQual = Number(qual.value);
+
+        document.getElementById('rHrLbl').textContent = vHr + ' BPM';
+        document.getElementById('rBpLbl').textContent = vBp + ' mmHg';
+        document.getElementById('rGluLbl').textContent = vGlu + ' mg/dL';
+        document.getElementById('rQualLbl').textContent = vQual + '%';
+
+        const hrContrib = Math.max(0, Math.abs(vHr - 70) * 0.42);
+        const bpContrib = Math.max(0, (vBp - 115) * 0.55);
+        const gluContrib = Math.max(0, (vGlu - 95) * 0.35);
+        const score = Math.min(92, Math.max(6, Math.round(10 + hrContrib + bpContrib + gluContrib)));
+        const unc = Math.max(3, Math.round((100 - vQual) * 0.35 + 3));
+
+        document.getElementById('rScoreOut').textContent = score + '%';
+        document.getElementById('rUncOut').textContent = '±' + unc + '%';
+        document.getElementById('rQualOut').textContent = vQual + '%';
+
+        const badge = document.getElementById('rTierBadge');
+        const esc = document.getElementById('rEscalationText');
+        if (vQual < 60) {
+          badge.className = 'badge badge-amber';
+          badge.textContent = 'LOW DATA QUALITY';
+          esc.textContent = 'Input sensor/OCR quality below 60%. Recalibrate sensor contact or verify lab values before interpreting risk.';
+        } else if (score >= 45) {
+          badge.className = 'badge badge-crimson';
+          badge.textContent = 'ELEVATED — CONSULT';
+          esc.textContent = 'Simulated risk elevated. Recommend scheduling a physician consultation via Doctor Discovery. Seek urgent care if acute symptoms occur.';
+        } else if (score >= 25) {
+          badge.className = 'badge badge-amber';
+          badge.textContent = 'MODERATE WATCH';
+          esc.textContent = 'Borderline trend in simulated markers. Review SHAP contributors in Q-Explain AI and monitor with validated cuff/labs.';
+        } else {
+          badge.className = 'badge badge-emerald';
+          badge.textContent = 'LOW RISK';
+          esc.textContent = 'Routine preventive monitoring. Continue standard lifestyle and scheduled annual lab checkups.';
+        }
+
+        if (riskChart) {
+          riskChart.data.datasets[0].data[4] = score;
+          riskChart.data.datasets[1].data[4] = Math.min(100, score + unc);
+          riskChart.update('none');
+        }
+      }
+
+      [hr, bp, glu, qual].forEach((el) => el.addEventListener('input', recalc));
+      recalc();
+    });
+  </script>
+</body>
+</html>

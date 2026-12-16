@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Sign In &amp; Registration | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:118px;padding-bottom:64px;display:grid;place-items:center;">
+    <section class="glass-card glass-card-cyan" style="width:100%;max-width:500px;padding:32px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div class="eyebrow"><span class="dot"></span>Q-SHIELD X IDENTITY PORTAL</div>
+        <h1 style="font-size:1.6rem;margin-bottom:6px;">Access Your Bio-Intelligence</h1>
+        <p style="font-size:0.86rem;color:var(--text-secondary);">Client-side validated demo authentication ready for OAuth / JWT backend integration.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;">
+        <button type="button" id="tabLoginBtn" class="btn btn-primary btn-sm">Sign In</button>
+        <button type="button" id="tabRegBtn" class="btn btn-ghost btn-sm">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="aarav.rao@qshieldx.demo" required />
+          <div class="form-error" id="loginEmailErr"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPass">Password</label>
+          <input type="password" id="loginPass" class="form-control" placeholder="Minimum 8 characters" required />
+          <div class="form-error" id="loginPassErr"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:0.8rem;">
+          <button type="button" id="fillDemoCreds" class="btn btn-ghost btn-sm">Fill Demo Account</button>
+          <span style="color:var(--text-muted);">Local Demo Session</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Dashboard</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display:none;" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="e.g. Aarav Rao" required />
+          <div class="form-error" id="regNameErr"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="name@domain.com" required />
+          <div class="form-error" id="regEmailErr"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regRole">Account Role</label>
+          <select id="regRole" class="form-control">
+            <option value="patient">Patient / Wellness User</option>
+            <option value="clinician">Clinician / Researcher</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPass">Password (8+ chars, 1 number)</label>
+          <input type="password" id="regPass" class="form-control" placeholder="Create strong password" required />
+          <div class="form-error" id="regPassErr"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regConfirm">Confirm Password</label>
+          <input type="password" id="regConfirm" class="form-control" placeholder="Repeat password" required />
+          <div class="form-error" id="regConfirmErr"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Demo Account</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const tabLogin = document.getElementById('tabLoginBtn');
+      const tabReg = document.getElementById('tabRegBtn');
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('registerForm');
+      const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      tabLogin.addEventListener('click', () => {
+        loginForm.style.display = 'block';
+        regForm.style.display = 'none';
+        tabLogin.className = 'btn btn-primary btn-sm';
+        tabReg.className = 'btn btn-ghost btn-sm';
+      });
+
+      tabReg.addEventListener('click', () => {
+        loginForm.style.display = 'none';
+        regForm.style.display = 'block';
+        tabReg.className = 'btn btn-primary btn-sm';
+        tabLogin.className = 'btn btn-ghost btn-sm';
+      });
+
+      document.getElementById('fillDemoCreds').addEventListener('click', () => {
+        document.getElementById('loginEmail').value = 'aarav.rao@qshieldx.demo';
+        document.getElementById('loginPass').value = 'Quantum2026';
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass = document.getElementById('loginPass').value;
+        let ok = true;
+
+        document.getElementById('loginEmailErr').textContent = emailRx.test(email) ? '' : 'Enter a valid email address.';
+        if (!emailRx.test(email)) ok = false;
+
+        document.getElementById('loginPassErr').textContent = pass.length >= 8 ? '' : 'Password must be at least 8 characters.';
+        if (pass.length < 8) ok = false;
+
+        if (!ok) return;
+        localStorage.setItem(window.QX.STORAGE_KEYS.SESSION, JSON.stringify({ name: email.split('@')[0], email, role: 'patient' }));
+        window.QX.toast('Signed in (Demo Session)', 'success');
+        setTimeout(() => { location.href = 'dashboard.html'; }, 650);
+      });
+
+      regForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const role = document.getElementById('regRole').value;
+        const pass = document.getElementById('regPass').value;
+        const confirm = document.getElementById('regConfirm').value;
+        let ok = true;
+
+        document.getElementById('regNameErr').textContent = name.length >= 2 ? '' : 'Please enter your full name.';
+        if (name.length < 2) ok = false;
+
+        document.getElementById('regEmailErr').textContent = emailRx.test(email) ? '' : 'Enter a valid email address.';
+        if (!emailRx.test(email)) ok = false;
+
+        const passOk = pass.length >= 8 && /\d/.test(pass);
+        document.getElementById('regPassErr').textContent = passOk ? '' : 'Use at least 8 characters including 1 number.';
+        if (!passOk) ok = false;
+
+        document.getElementById('regConfirmErr').textContent = pass === confirm && confirm.length > 0 ? '' : 'Passwords do not match.';
+        if (pass !== confirm || !confirm) ok = false;
+
+        if (!ok) return;
+        localStorage.setItem(window.QX.STORAGE_KEYS.SESSION, JSON.stringify({ name, email, role }));
+        window.QX.toast('Demo account created!', 'success');
+        setTimeout(() => { location.href = 'dashboard.html'; }, 650);
+      });
+    });
+  </script>
+</body>
+</html>

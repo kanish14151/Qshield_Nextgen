@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-Report Intelligence | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html">Q-Report Intelligence</a>
+            <a href="explain-ai.html">Q-Explain AI</a>
+            <a href="risk-engine.html">Q-Risk Engine</a>
+            <a href="chatbot.html">Q-Care Assistant</a>
+            <a href="doctors.html">Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a><a href="human-body.html">3D Human Body</a><a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a><a href="quantum-ai.html">Quantum AI</a><a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a><a href="risk-engine.html">Risk Engine</a><a href="chatbot.html">Q-Care</a><a href="doctors.html">Doctors</a>
+  </nav>
+
+  <section class="page-hero-band">
+    <div class="container">
+      <div class="page-hero-row">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>Q-REPORT INTELLIGENCE // OCR &amp; LAB PARSER</div>
+          <h1 class="section-title" style="margin-bottom:8px;">Medical Document Scanner &amp; Extraction</h1>
+          <p class="section-subtitle">Upload PDF or image lab reports to preview, simulate OCR structuring, and inspect reference ranges.</p>
+        </div>
+        <span class="badge badge-amber">CLIENT-SIDE PREVIEW + SIMULATED OCR</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="two-col-console">
+      <!-- Left: Dropzone + Preview + History -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Upload Medical Document</h3>
+            <button type="button" id="loadSampleReportBtn" class="btn btn-secondary btn-sm">Load Sample Lab PDF</button>
+          </div>
+
+          <div id="reportDropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop PDF or image medical report here">
+            <i data-lucide="upload-cloud" style="width:36px;height:36px;color:var(--cyan);margin:0 auto 10px;"></i>
+            <p style="font-weight:600;margin-bottom:4px;">Drag &amp; drop PDF or Lab Image (PNG/JPG)</p>
+            <p style="font-size:0.8rem;color:var(--text-secondary);">Or click to browse local files — ready for backend OCR endpoint integration</p>
+            <input type="file" id="reportFileInput" accept=".pdf,image/*" hidden />
+          </div>
+
+          <!-- OCR Extraction Progress -->
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:6px;">
+              <span id="ocrStatusLabel" style="font-family:var(--font-mono);color:var(--cyan);">OCR STATUS: IDLE</span>
+              <span id="ocrPercentLabel" style="font-family:var(--font-mono);">0%</span>
+            </div>
+            <div class="loader-bar" style="margin-bottom:0;"><div id="ocrBarFill" class="loader-bar-fill" style="width:0%;"></div></div>
+          </div>
+
+          <!-- Document Preview Box -->
+          <div id="docPreviewBox" class="organ-section-box" style="min-height:110px;">
+            <h4>DOCUMENT PREVIEW</h4>
+            <p id="docPreviewMeta">No file uploaded yet. Upload a PDF/image or click "Load Sample Lab PDF".</p>
+            <img id="docPreviewImg" alt="Uploaded medical report preview" style="display:none;max-height:180px;margin-top:10px;border-radius:10px;border:1px solid var(--border-subtle);" />
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header"><h3>Report History</h3><span class="badge badge-cyan" id="historyCountBadge">3 Stored</span></div>
+          <div id="reportHistoryList" style="display:flex;flex-direction:column;gap:8px;font-size:0.84rem;"></div>
+        </div>
+      </div>
+
+      <!-- Right: 3D Document Scanner + Extracted Structured Table -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>3D Holographic Document Scanner</h3>
+            <span class="badge badge-purple">OPTICAL SWEEP ACTIVE</span>
+          </div>
+          <div class="scanner-3d-stage" id="docScanner3D"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Structured Medical Values</h3>
+            <a href="explain-ai.html" class="btn btn-ghost btn-sm">Analyze in Explain AI</a>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Biomarker</th><th>Value</th><th>Unit</th><th>Reference Range</th><th>Status</th></tr>
+              </thead>
+              <tbody id="extractedValuesBody">
+                <tr><td>Fasting Glucose</td><td>94</td><td>mg/dL</td><td>70 – 99</td><td><span class="badge badge-emerald">Optimal</span></td></tr>
+                <tr><td>LDL Cholesterol</td><td>108</td><td>mg/dL</td><td>&lt; 100</td><td><span class="badge badge-amber">Borderline</span></td></tr>
+                <tr><td>Serum Creatinine</td><td>0.92</td><td>mg/dL</td><td>0.74 – 1.35</td><td><span class="badge badge-emerald">Optimal</span></td></tr>
+                <tr><td>ALT (SGPT)</td><td>26</td><td>U/L</td><td>7 – 55</td><td><span class="badge badge-emerald">Optimal</span></td></tr>
+                <tr><td>TSH</td><td>2.1</td><td>mIU/L</td><td>0.4 – 4.0</td><td><span class="badge badge-emerald">Optimal</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. 3D Holographic Document Scanner with Animated Scanning Beam
+      const stage = document.getElementById('docScanner3D');
+      let scanSpeed = 1.6;
+      if (stage && window.THREE && window.QX.isWebGLAvailable()) {
+        const w = stage.clientWidth || 500;
+        const h = stage.clientHeight || 290;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 30);
+        camera.position.set(0, 0.7, 3.6);
+        camera.lookAt(0, 0, 0);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        stage.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0x38bdf8, 0.75));
+        const docGroup = new THREE.Group();
+        scene.add(docGroup);
+
+        // Translucent Document Sheet
+        const sheet = new THREE.Mesh(
+          new THREE.BoxGeometry(1.5, 2.0, 0.03),
+          new THREE.MeshPhysicalMaterial({
+            color: 0x0ea5e9,
+            emissive: 0x0369a1,
+            emissiveIntensity: 0.35,
+            transparent: true,
+            opacity: 0.32
+          })
+        );
+        docGroup.add(sheet);
+
+        // Simulated text lines on holographic document
+        for (let i = 0; i < 8; i++) {
+          const line = new THREE.Mesh(
+            new THREE.BoxGeometry(1.05 - (i % 3) * 0.18, 0.04, 0.04),
+            new THREE.MeshBasicMaterial({ color: i === 2 ? 0xf59e0b : 0x00f0ff, transparent: true, opacity: 0.72 })
+          );
+          line.position.set(-0.08, 0.7 - i * 0.2, 0.01);
+          docGroup.add(line);
+        }
+
+        // Animated Scanning Laser Plane
+        const laser = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.85, 0.08),
+          new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        laser.position.z = 0.06;
+        docGroup.add(laser);
+
+        const clock = new THREE.Clock();
+        const animate = () => {
+          requestAnimationFrame(animate);
+          const t = clock.elapsedTime;
+          if (!window.QX.isReducedMotion()) {
+            docGroup.rotation.y = Math.sin(t * 0.5) * 0.28;
+            laser.position.y = Math.sin(t * scanSpeed) * 0.92;
+          }
+          renderer.render(scene, camera);
+        };
+        animate();
+      } else if (stage) {
+        window.QX.renderWebGLFallback(stage, '3D Document Scanner');
+      }
+
+      // 2. Upload, Preview & Simulated OCR Pipeline
+      const dropzone = document.getElementById('reportDropzone');
+      const fileInput = document.getElementById('reportFileInput');
+      const statusLbl = document.getElementById('ocrStatusLabel');
+      const pctLbl = document.getElementById('ocrPercentLabel');
+      const barFill = document.getElementById('ocrBarFill');
+      const previewMeta = document.getElementById('docPreviewMeta');
+      const previewImg = document.getElementById('docPreviewImg');
+      const historyList = document.getElementById('reportHistoryList');
+      const historyBadge = document.getElementById('historyCountBadge');
+
+      const reports = [
+        { name: 'Comprehensive_Metabolic_Demo.pdf', date: '2026-12-10', note: 'Glucose 94, Creatinine 0.92, ALT 26' },
+        { name: 'Lipid_Cardio_Panel_Demo.pdf', date: '2026-11-28', note: 'LDL 108 mg/dL (Borderline)' },
+        { name: 'Thyroid_Profile_Demo.jpg', date: '2026-11-02', note: 'TSH 2.1 mIU/L' }
+      ];
+
+      function renderHistory() {
+        historyBadge.textContent = reports.length + ' Stored';
+        historyList.innerHTML = reports
+          .map(
+            (r) => `
+          <div class="organ-param-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <strong>${window.QX.escapeHtml(r.name)}</strong>
+              <div style="font-size:0.75rem;color:var(--text-secondary);">${window.QX.escapeHtml(r.date)} • ${window.QX.escapeHtml(r.note)}</div>
+            </div>
+            <span class="badge badge-emerald">Parsed</span>
+          </div>`
+          )
+          .join('');
+      }
+      renderHistory();
+
+      function runSimulatedOcr(fileName, fileSizeStr, imgDataUrl) {
+        previewMeta.textContent = `Loaded: ${fileName} (${fileSizeStr})`;
+        if (imgDataUrl) {
+          previewImg.src = imgDataUrl;
+          previewImg.style.display = 'block';
+        } else {
+          previewImg.style.display = 'none';
+        }
+
+        scanSpeed = 4.2;
+        const stages = [
+          { p: 25, msg: 'OCR STATUS: PREPROCESSING DOCUMENT...' },
+          { p: 60, msg: 'OCR STATUS: EXTRACTING BIOMARKER ENTITIES...' },
+          { p: 90, msg: 'OCR STATUS: NORMALIZING UNITS & RANGES...' },
+          { p: 100, msg: 'OCR STATUS: EXTRACTION COMPLETE (DEMO)' }
+        ];
+        let i = 0;
+        const timer = setInterval(() => {
+          if (i < stages.length) {
+            statusLbl.textContent = stages[i].msg;
+            pctLbl.textContent = stages[i].p + '%';
+            barFill.style.width = stages[i].p + '%';
+            i++;
+          } else {
+            clearInterval(timer);
+            scanSpeed = 1.6;
+            reports.unshift({
+              name: fileName,
+              date: new Date().toISOString().slice(0, 10),
+              note: '5 markers structured (Demo OCR)'
+            });
+            renderHistory();
+            window.QX.toast('Document structured in Q-Report Intelligence');
+          }
+        }, 320);
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        const sizeKb = Math.max(1, Math.round(file.size / 1024)) + ' KB';
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = (e) => runSimulatedOcr(file.name, sizeKb, e.target.result);
+          reader.readAsDataURL(file);
+        } else {
+          runSimulatedOcr(file.name, sizeKb, null);
+        }
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
+      fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        handleFile(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById('loadSampleReportBtn').addEventListener('click', () => {
+        runSimulatedOcr('Sample_Lab_Panel_2026.pdf', '428 KB', null);
+      });
+    });
+  </script>
+</body>
+</html>

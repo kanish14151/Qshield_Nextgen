@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 720" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Q-SHIELD X original anatomy plate</title>
+  <desc id="description">A custom technical illustration of a human figure with highlighted brain, heart, lungs, and digestive system.</desc>
+  <defs>
+    <linearGradient id="silhouette" x1="260" y1="110" x2="260" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9c5ff" stop-opacity=".34"/>
+      <stop offset=".48" stop-color="#54e6d2" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#5b8cff" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="220" y1="238" x2="302" y2="315" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff98a8"/>
+      <stop offset="1" stop-color="#ff7188"/>
+    </linearGradient>
+    <linearGradient id="lung" x1="212" y1="293" x2="310" y2="383" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78d9e8"/>
+      <stop offset="1" stop-color="#5b8cff"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#54e6d2" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#54e6d2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="260" cy="354" r="220" fill="url(#halo)"/>
+  <g stroke="#8da7d2" stroke-opacity=".25" stroke-width="1">
+    <path d="M35 118h76M35 125h42M415 253h70M443 260h42M34 486h88M34 493h45M414 563h72M454 570h32"/>
+    <circle cx="260" cy="86" r="50"/>
+    <path d="M211 153c-41 8-79 27-94 67l-29 113c-5 19 23 27 30 8l37-91 20 108-34 204c-4 23 31 30 37 7l42-171 20 1 42 170c6 23 41 16 37-7l-34-204 20-108 37 91c7 19 35 11 30-8l-29-113c-15-40-53-59-94-67-16-5-46-5-62 0Z" fill="url(#silhouette)"/>
+    <path d="M199 151v315m122-315v315M199 195h122M195 237h130M192 279h136M195 324h130M205 368h110M210 410h100M216 452h88"/>
+    <path d="M238 156c-4 18-2 37 2 53m40-53c4 18 2 37-2 53M259 345v111M253 198c-15 12-22 23-25 39m64-39c15 12 22 23 25 39"/>
+  </g>
+  <path d="M258 241c-17-26-49-13-48 12 1 22 28 43 49 59 21-16 48-37 49-59 1-25-31-38-50-12Z" fill="url(#heart)" fill-opacity=".86" stroke="#ffc2cc" stroke-opacity=".9" stroke-width="2"/>
+  <path d="M236 300c-22 5-33 30-29 60 3 23 16 34 31 29 11-4 18-19 20-38v-43c-7-8-14-11-22-8Zm48 0c22 5 33 30 29 60-3 23-16 34-31 29-11-4-18-19-20-38v-43c7-8 14-11 22-8Z" fill="url(#lung)" fill-opacity=".62" stroke="#a9eaf0" stroke-opacity=".82" stroke-width="2"/>
+  <path d="M219 400c16-11 68-11 84 0l-12 36c-17 17-44 19-61 0l-11-36Z" fill="#a78bfa" fill-opacity=".52" stroke="#c4b5fd" stroke-opacity=".84" stroke-width="2"/>
+  <path d="M260 257v47m0 0-23 13m23-13 22 13m-22-13v53m0 0-18 17m18-17 18 17" stroke="#f3f6ff" stroke-opacity=".58" stroke-width="1.5"/>
+  <g fill="#54e6d2">
+    <circle cx="318" cy="269" r="4"/>
+    <circle cx="326" cy="324" r="4"/>
+    <circle cx="306" cy="417" r="4"/>
+  </g>
+  <g stroke="#54e6d2" stroke-opacity=".72" stroke-width="1">
+    <path d="M323 269h91l15-16"/>
+    <path d="M331 324h78l18 18"/>
+    <path d="M311 417h95l18-18"/>
+  </g>
+  <g fill="#d5e0f5" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">
+    <text x="432" y="250">CARDIAC</text>
+    <text x="434" y="348">PULMONARY</text>
+    <text x="430" y="396">DIGESTIVE</text>
+    <text x="37" y="108">ANATOMY / 01</text>
+    <text x="36" y="633">QX • DIGITAL TWIN</text>
+  </g>
+</svg>

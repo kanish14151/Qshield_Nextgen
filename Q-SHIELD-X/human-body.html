@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Holographic Human Body Explorer | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/human-body.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <div id="qx-loader" role="status" aria-live="polite">
+    <div class="loader-core">
+      <div class="loader-ring"></div>
+      <div class="loader-ring loader-ring-inner"></div>
+      <span class="loader-emblem">Q-X</span>
+    </div>
+    <div class="loader-progress-wrap">
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+      <div class="loader-status">LOADING 3D ANATOMICAL HOLOGRAM...</div>
+    </div>
+  </div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">Q-SHIELD X</span>
+          <span class="brand-sub">Quantum Bio-Intelligence</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html"><i data-lucide="file-scan" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Report Intelligence</a>
+            <a href="explain-ai.html"><i data-lucide="brain-circuit" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Explain AI</a>
+            <a href="risk-engine.html"><i data-lucide="activity" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Risk Engine</a>
+            <a href="chatbot.html"><i data-lucide="bot" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Care Assistant</a>
+            <a href="doctors.html"><i data-lucide="stethoscope" style="width:16px;height:16px;color:var(--cyan);"></i>Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu" aria-expanded="false"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a>
+    <a href="human-body.html">3D Human Body</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a>
+    <a href="quantum-ai.html">Quantum AI</a>
+    <a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a>
+    <a href="risk-engine.html">Risk Engine</a>
+    <a href="chatbot.html">Q-Care</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="login.html">Sign In</a>
+  </nav>
+
+  <main class="explorer-shell" id="explorerShell">
+    <!-- Accessible Left Organ & Region Navigation -->
+    <aside class="organ-nav-panel" aria-label="Anatomical Navigation Menu">
+      <div class="organ-nav-title">ANATOMICAL NAVIGATION</div>
+      <input type="search" id="organSearch" class="organ-search" placeholder="Search brain, heart, skeleton..." aria-label="Search anatomical structures" />
+
+      <div id="organList" class="organ-list"></div>
+
+      <div class="layer-toggles">
+        <div class="organ-nav-title" style="font-size:0.74rem;margin-bottom:4px;">HOLOGRAM LAYERS</div>
+        <label class="toggle-row">
+          <span>Body Hologram Shell</span>
+          <input type="checkbox" id="toggleShell" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Skeletal System</span>
+          <input type="checkbox" id="toggleSkeleton" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Nervous Pathways</span>
+          <input type="checkbox" id="toggleNervous" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Interactive Hotspots</span>
+          <input type="checkbox" id="toggleHotspots" checked />
+        </label>
+      </div>
+    </aside>
+
+    <!-- Center 3D Viewport -->
+    <section class="human-viewport" aria-label="3D Holographic Human Viewport">
+      <div class="viewport-hud-top">
+        <div class="hud-pill" id="activeFocusBadge">MODE: FULL HOLOGRAPHIC BODY</div>
+        <div class="hud-pill">PROCEDURAL 3D ANATOMY • DEMO TELEMETRY</div>
+      </div>
+
+      <button type="button" id="returnFullBodyBtn" class="return-full-body-btn">
+        <i data-lucide="maximize-2" style="width:15px;height:15px;"></i>
+        <span>RETURN TO FULL BODY</span>
+      </button>
+
+      <div id="humanViewportCanvas" style="width:100%;height:100%;"></div>
+      <div id="hotspotLayer" class="hotspot-layer"></div>
+
+      <div class="camera-dock" role="toolbar" aria-label="3D Camera Controls">
+        <button type="button" class="dock-btn" id="btnRotateLeft" title="Rotate Left"><i data-lucide="rotate-ccw" style="width:15px;height:15px;"></i><span>Rotate L</span></button>
+        <button type="button" class="dock-btn" id="btnRotateRight" title="Rotate Right"><i data-lucide="rotate-cw" style="width:15px;height:15px;"></i><span>Rotate R</span></button>
+        <button type="button" class="dock-btn" id="btnZoomIn" title="Zoom In"><i data-lucide="zoom-in" style="width:15px;height:15px;"></i><span>Zoom +</span></button>
+        <button type="button" class="dock-btn" id="btnZoomOut" title="Zoom Out"><i data-lucide="zoom-out" style="width:15px;height:15px;"></i><span>Zoom -</span></button>
+        <button type="button" class="dock-btn" id="btnViewFront" title="Front View"><i data-lucide="user" style="width:15px;height:15px;"></i><span>Front</span></button>
+        <button type="button" class="dock-btn" id="btnViewBack" title="Back View"><i data-lucide="flip-horizontal" style="width:15px;height:15px;"></i><span>Back</span></button>
+        <button type="button" class="dock-btn" id="btnResetPose" title="Reset 3D Position"><i data-lucide="refresh-cw" style="width:15px;height:15px;"></i><span>Reset</span></button>
+        <button type="button" class="dock-btn" id="btnFullscreen" title="Toggle Fullscreen"><i data-lucide="expand" style="width:15px;height:15px;"></i><span>Expand</span></button>
+      </div>
+    </section>
+
+    <!-- Right Organ Intelligence Panel -->
+    <aside class="organ-info-panel" id="organInfoPanel" aria-live="polite"></aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/organ-interaction.js"></script>
+  <script src="js/human-body.js"></script>
+</body>
+</html>

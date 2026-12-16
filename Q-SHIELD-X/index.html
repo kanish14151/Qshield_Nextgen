@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-SHIELD X | Hybrid Quantum AI Healthcare Intelligence</title>
+  <meta name="description" content="Futuristic 3D holographic human intelligence and hybrid quantum AI healthcare platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <!-- Loading Screen -->
+  <div id="qx-loader" role="status" aria-live="polite">
+    <div class="loader-core">
+      <div class="loader-ring"></div>
+      <div class="loader-ring loader-ring-inner"></div>
+      <span class="loader-emblem">Q-X</span>
+    </div>
+    <div class="loader-progress-wrap">
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+      <div class="loader-status">INITIALIZING 3D HUMAN HOLOGRAM...</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">Q-SHIELD X</span>
+          <span class="brand-sub">Quantum Bio-Intelligence</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger">
+            <span>Modules</span>
+            <i data-lucide="chevron-down" style="width:15px;height:15px;"></i>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html"><i data-lucide="file-scan" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Report Intelligence</a>
+            <a href="explain-ai.html"><i data-lucide="brain-circuit" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Explain AI (SHAP/LIME)</a>
+            <a href="risk-engine.html"><i data-lucide="activity" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Risk Engine</a>
+            <a href="chatbot.html"><i data-lucide="bot" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Care Assistant</a>
+            <a href="doctors.html"><i data-lucide="stethoscope" style="width:16px;height:16px;color:var(--cyan);"></i>Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion" aria-label="Toggle Reduced Motion">
+          <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+        </button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="index.html">Home</a>
+    <a href="human-body.html">3D Holographic Human Body</a>
+    <a href="dashboard.html">Patient Dashboard</a>
+    <a href="heartbeat.html">Q-Heart &amp; Sensors</a>
+    <a href="quantum-ai.html">Quantum AI Engine</a>
+    <a href="reports.html">Q-Report Intelligence</a>
+    <a href="explain-ai.html">Q-Explain AI</a>
+    <a href="risk-engine.html">Q-Risk Engine</a>
+    <a href="chatbot.html">Q-Care Assistant</a>
+    <a href="doctors.html">Doctor Discovery</a>
+    <a href="login.html">Patient / Clinician Portal</a>
+  </nav>
+
+  <!-- =======================================================================
+       1. MAIN HERO - CINEMATIC 3D HOLOGRAPHIC HUMAN EXPERIENCE
+       ======================================================================= -->
+  <section class="hero-section">
+    <div class="hero-beams" aria-hidden="true">
+      <div class="hero-beam" style="left:22%;"></div>
+      <div class="hero-beam"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-brand-tag">Q-SHIELD X</div>
+          <div class="eyebrow"><span class="dot"></span>HYBRID QUANTUM AI HEALTHCARE INTELLIGENCE</div>
+          <h1 class="hero-title">See Beyond Health Data. Understand the Human Body Through Intelligence.</h1>
+          <p class="hero-quote">
+            Full 3D Holographic Human Anatomy paired with Physiological Telemetry, Explainable AI, and Experimental Quantum ML.
+          </p>
+          <p class="hero-desc">
+            An integrated healthcare intelligence ecosystem combining physiological monitoring, medical report intelligence, hybrid classical and quantum machine learning, explainable AI, and intelligent healthcare assistance.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="human-body.html" class="btn btn-primary btn-lg">
+              <i data-lucide="scan-face" style="width:19px;height:19px;"></i>
+              <span>Explore Human Intelligence</span>
+            </a>
+            <a href="dashboard.html" class="btn btn-secondary btn-lg">
+              <i data-lucide="layout-dashboard" style="width:19px;height:19px;"></i>
+              <span>Launch Dashboard</span>
+            </a>
+            <a href="#digital-twin" class="btn btn-ghost btn-lg">
+              <span>Discover Q-SHIELD X</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics-strip">
+            <div class="hero-metric-box">
+              <div class="hero-metric-val">13+ Regions</div>
+              <div class="hero-metric-lbl">Interactive 3D Anatomy</div>
+            </div>
+            <div class="hero-metric-box">
+              <div class="hero-metric-val">SHAP + LIME</div>
+              <div class="hero-metric-lbl">Transparent Explainable AI</div>
+            </div>
+            <div class="hero-metric-box">
+              <div class="hero-metric-val">VQC + Kernel</div>
+              <div class="hero-metric-lbl">Simulated Quantum Lab</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Full 3D Holographic Human Body Stage -->
+        <div class="hero-stage">
+          <div class="hero-hud-top">
+            <span class="badge badge-cyan"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--cyan);"></span>3D HOLOGRAM ACTIVE</span>
+            <span class="badge badge-purple">ILLUSTRATIVE PROTOTYPE</span>
+          </div>
+
+          <div id="heroBodyStage" style="width:100%;height:100%;" aria-label="Interactive 3D Holographic Human Body"></div>
+
+          <!-- Floating Health Intelligence Cards -->
+          <div class="hero-floating-card hero-fc-neuro float-subtle" data-hero-focus="brain" title="Focus Brain (Q-NEURO)">
+            <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--cyan);">Q-NEURO</div>
+            <div style="font-weight:600;">Neural Pathways Active</div>
+            <div style="font-size:0.7rem;color:var(--text-secondary);">Click to inspect Brain</div>
+          </div>
+
+          <div class="hero-floating-card hero-fc-heart float-subtle" style="animation-delay:-1.4s;" data-hero-focus="heart" title="Focus Heart (Q-HEART)">
+            <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--rose);">Q-HEART • DEMO</div>
+            <div style="font-weight:600;">72 BPM | HRV 48 ms</div>
+            <div style="font-size:0.7rem;color:var(--text-secondary);">Click to zoom Heart</div>
+          </div>
+
+          <div class="hero-floating-card hero-fc-respira float-subtle" style="animation-delay:-2.6s;" data-hero-focus="lungs" title="Focus Lungs (Q-RESPIRA)">
+            <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--cyan);">Q-RESPIRA • DEMO</div>
+            <div style="font-weight:600;">SpO2 98.4% | 15 br/min</div>
+            <div style="font-size:0.7rem;color:var(--text-secondary);">Click to zoom Lungs</div>
+          </div>
+
+          <div class="hero-stage-footer">
+            <span class="stage-hint">Drag to rotate • Scroll to zoom • Click any organ</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="heroResetHolo" class="btn btn-ghost btn-sm">Reset View</button>
+              <a href="human-body.html" class="btn btn-secondary btn-sm">Full Explorer</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       2. UNIQUE FEATURE - YOUR DIGITAL HUMAN INTELLIGENCE (ECOSYSTEM HUB)
+       ======================================================================= -->
+  <section class="section" id="digital-twin">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div class="eyebrow"><span class="dot"></span>PROTOTYPE DIGITAL HUMAN VISUALIZATION</div>
+        <h2 class="section-title">YOUR DIGITAL HUMAN INTELLIGENCE</h2>
+        <p class="section-subtitle">
+          One Human Body. Multiple Intelligence Layers. One Connected Healthcare Ecosystem.
+          <br />
+          <span style="font-size:0.84rem;color:var(--text-muted);">
+            Note: Interactive digital human visualization prototype using illustrative telemetry unless connected to validated clinical hardware.
+          </span>
+        </p>
+      </div>
+
+      <div class="twin-hub">
+        <div class="twin-col">
+          <a href="human-body.html?organ=brain" class="twin-module-pill reveal-up">
+            <div class="twin-pill-icon"><i data-lucide="brain"></i></div>
+            <div>
+              <h4>Brain Intelligence (Q-NEURO)</h4>
+              <p>Cortical pathway visualization, autonomic recovery context, and cognitive fatigue triage.</p>
+            </div>
+          </a>
+          <a href="heartbeat.html" class="twin-module-pill reveal-up">
+            <div class="twin-pill-icon"><i data-lucide="heart-pulse"></i></div>
+            <div>
+              <h4>Heart Intelligence (Q-HEART)</h4>
+              <p>Pulse rate, HRV RMSSD readiness, and AD8232 ECG lead synchronization.</p>
+            </div>
+          </a>
+          <a href="human-body.html?organ=lungs" class="twin-module-pill reveal-up">
+            <div class="twin-pill-icon"><i data-lucide="wind"></i></div>
+            <div>
+              <h4>Respiratory Intelligence</h4>
+              <p>Bilateral pulmonary expansion, SpO2 optical monitoring, and cadence tracking.</p>
+            </div>
+          </a>
+          <a href="human-body.html" class="twin-module-pill reveal-up">
+            <div class="twin-pill-icon"><i data-lucide="layers"></i></div>
+            <div>
+              <h4>Organ &amp; Skeletal Layers</h4>
+              <p>Liver, stomach, kidneys, axial spine, and branching peripheral nerve tracts.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="twin-center-stage">
+          <div id="twinHubStage" style="width:100%;height:100%;"></div>
+          <div style="position:absolute;bottom:16px;left:16px;right:16px;text-align:center;pointer-events:none;">
+            <span class="badge badge-purple">QUANTUM AI PROCESSING CORE</span>
+          </div>
+        </div>
+
+        <div class="twin-col">
+          <a href="heartbeat.html#hardware" class="twin-module-pill reveal-up">
+            <div class="twin-pill-icon"><i data-lucide="cpu"></i></div>
+            <div>
+              <h4>Sensor Intelligence</h4>
+              <p>MAX30102 optical PPG, AD8232 ECG, thermal probe, and validated cuff ingestion.</p>
+            </div>
+          </a>
+          <a href="reports.html" class="twin-module-pill reveal-up">
+            <div class="twin-pill-icon"><i data-lucide="file-text"></i></div>
+            <div>
+              <h4>Medical Report Intelligence</h4>
+              <p>PDF &amp; image OCR extraction structuring labs against clinical reference ranges.</p>
+            </div>
+          </a>
+          <a href="risk-engine.html" class="twin-module-pill reveal-up">
+            <div class="twin-pill-icon"><i data-lucide="shield-alert"></i></div>
+            <div>
+              <h4>AI Risk Assessment</h4>
+              <p>Calibrated classical &amp; hybrid scoring with input quality &amp; uncertainty intervals.</p>
+            </div>
+          </a>
+          <a href="explain-ai.html" class="twin-module-pill reveal-up">
+            <div class="twin-pill-icon"><i data-lucide="eye"></i></div>
+            <div>
+              <h4>Explainable Intelligence</h4>
+              <p>SHAP &amp; LIME feature attributions explaining every simulated risk contribution.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="twin-core-banner">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:0.95rem;color:#fff;">One Human Body. Multiple Intelligence Layers. One Connected Healthcare Ecosystem.</strong>
+          <p style="font-size:0.83rem;color:var(--text-secondary);">Interactive prototype digital human visualization — explore all 13 anatomical regions inside the 3D Explorer.</p>
+        </div>
+        <a href="human-body.html" class="btn btn-primary">Open 3D Body Explorer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       3. 3D SCROLL STORYTELLING (9 SCENES WITH GSAP + THREE.JS)
+       ======================================================================= -->
+  <section class="section story-section" id="storytelling">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div class="eyebrow"><span class="dot"></span>GUIDED ANATOMICAL WALKTHROUGH</div>
+        <h2 class="section-title">From Quantum Void to Clinical Clarity</h2>
+        <p class="section-subtitle">Scroll or click any chapter to guide the holographic human camera across 9 interconnected intelligence scenes.</p>
+      </div>
+
+      <div class="story-layout">
+        <div class="story-sticky-viewport">
+          <div id="storyBodyStage" style="width:100%;height:100%;"></div>
+          <div class="story-scene-overlay">
+            <div id="storyOverlayTitle" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--cyan);margin-bottom:4px;">SCENE 01 / EMERGENCE</div>
+            <div id="storyOverlayDesc" style="font-size:0.88rem;color:#fff;">Holographic silhouette initializes from the midnight quantum field.</div>
+          </div>
+        </div>
+
+        <div class="story-steps">
+          <div class="story-step-card is-active">
+            <div class="story-step-num">SCENE 01</div>
+            <h3>Emergence from Darkness</h3>
+            <p>The full-body semi-transparent cyan hologram materializes with polar calibration rings and head-to-toe scanning beam.</p>
+          </div>
+          <div class="story-step-card">
+            <div class="story-step-num">SCENE 02</div>
+            <h3>Brain &amp; Neural Activation (Q-NEURO)</h3>
+            <p>Camera focuses on cranial hemispheres while purple-cyan synaptic pulses propagate down the spinal cord.</p>
+          </div>
+          <div class="story-step-card">
+            <div class="story-step-num">SCENE 03</div>
+            <h3>Heartbeat Intelligence (Q-HEART)</h3>
+            <p>Smooth zoom to the thoracic mediastinum displaying synchronized dual-phase cardiac pulse and ECG pipeline readiness.</p>
+          </div>
+          <div class="story-step-card">
+            <div class="story-step-num">SCENE 04</div>
+            <h3>Pulmonary Dynamics (Q-RESPIRA)</h3>
+            <p>Paired lung lobes expand and contract smoothly alongside simulated SpO2 and respiratory cadence indicators.</p>
+          </div>
+          <div class="story-step-card">
+            <div class="story-step-num">SCENE 05</div>
+            <h3>Interconnected Organ Systems</h3>
+            <p>Skeletal ribcage, liver, stomach, and bilateral kidneys align as one transparent multi-system anatomical model.</p>
+          </div>
+          <div class="story-step-card">
+            <div class="story-step-num">SCENE 06</div>
+            <h3>Quantum Feature Coupling</h3>
+            <p>Extracted physiological features map into simulated quantum circuit encodings for experimental hybrid analysis.</p>
+          </div>
+          <div class="story-step-card">
+            <div class="story-step-num">SCENE 07</div>
+            <h3>Q-SHIELD X Intelligence Core</h3>
+            <p>Sensors, lab OCR documents, and explainable risk layers fuse into a unified backend-ready diagnostic support bus.</p>
+          </div>
+          <div class="story-step-card">
+            <div class="story-step-num">SCENE 08</div>
+            <h3>Six Core Intelligence Modules</h3>
+            <p>Health Monitor, Report OCR, Hybrid Q-ML, Explain AI, Risk Engine, and Q-Care Assistant coordinate seamlessly.</p>
+          </div>
+          <div class="story-step-card">
+            <div class="story-step-num">SCENE 09</div>
+            <h3>Transition to Patient Dashboard</h3>
+            <p>Interactive charts, organ selector, notifications, and specialist discovery unify in the live patient console.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       4. SIX CORE INTELLIGENCE MODULES (3D CARDS)
+       ======================================================================= -->
+  <section class="section" id="modules">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div class="eyebrow"><span class="dot"></span>MODULAR ARCHITECTURE</div>
+        <h2 class="section-title">Six Core Intelligence Modules</h2>
+        <p class="section-subtitle">Each module provides an interactive dedicated console designed for clean backend API integration.</p>
+      </div>
+
+      <div class="modules-grid">
+        <article class="module-card reveal-up">
+          <div class="module-3d-preview"></div>
+          <div class="module-code">MODULE 01 // TELEMETRY</div>
+          <h3>Q-HEALTH MONITOR</h3>
+          <p>Physiological measurements, MAX30102/AD8232 sensor ingestion, heartbeat tracking, and signal quality checks.</p>
+          <a href="heartbeat.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+        </article>
+
+        <article class="module-card reveal-up">
+          <div class="module-3d-preview"></div>
+          <div class="module-code">MODULE 02 // DOCUMENT OCR</div>
+          <h3>Q-REPORT INTELLIGENCE</h3>
+          <p>Drag-and-drop PDF and image upload, 3D document scanner, OCR extraction status, and lab reference range parsing.</p>
+          <a href="reports.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+        </article>
+
+        <article class="module-card reveal-up">
+          <div class="module-3d-preview"></div>
+          <div class="module-code">MODULE 03 // HYBRID QML</div>
+          <h3>HYBRID Q-ML ENGINE</h3>
+          <p>Classical machine learning benchmarked alongside simulated VQC and Quantum Kernel feature-encoding experiments.</p>
+          <a href="quantum-ai.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+        </article>
+
+        <article class="module-card reveal-up">
+          <div class="module-3d-preview"></div>
+          <div class="module-code">MODULE 04 // TRANSPARENCY</div>
+          <h3>Q-EXPLAIN AI</h3>
+          <p>SHAP global and LIME local surrogate explanations showing positive and negative biomarker contributions.</p>
+          <a href="explain-ai.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+        </article>
+
+        <article class="module-card reveal-up">
+          <div class="module-3d-preview"></div>
+          <div class="module-code">MODULE 05 // CALIBRATED SAFETY</div>
+          <h3>Q-RISK ENGINE</h3>
+          <p>Validated model risk estimation with input quality scores, uncertainty bounds, and clinical escalation thresholds.</p>
+          <a href="risk-engine.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+        </article>
+
+        <article class="module-card reveal-up">
+          <div class="module-3d-preview"></div>
+          <div class="module-code">MODULE 06 // CONVERSATIONAL AI</div>
+          <h3>Q-CARE ASSISTANT</h3>
+          <p>Holographic AI healthcare guide with voice input, text-to-speech, safe first-aid info, and emergency escalation.</p>
+          <a href="chatbot.html" class="btn btn-secondary btn-sm">Learn More <i data-lucide="arrow-right" style="width:15px;height:15px;"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       5. HARDWARE CONNECTION & QUANTUM PIPELINE VISUALIZATION
+       ======================================================================= -->
+  <section class="section" id="hardware-pipeline">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div class="eyebrow"><span class="dot"></span>HARDWARE-TO-HOLOGRAM PIPELINE</div>
+        <h2 class="section-title">Real Sensor Ingestion to 3D Intelligence</h2>
+        <p class="section-subtitle">Clear architectural separation between physical sensor acquisition and simulated holographic visualization.</p>
+      </div>
+
+      <div class="pipeline-stage reveal-up">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <span class="badge badge-emerald">MEASURED HARDWARE PATHWAY</span>
+          <span class="badge badge-amber">CURRENTLY DISPLAYING SIMULATED DEMO TELEMETRY</span>
+        </div>
+
+        <div class="pipeline-chain">
+          <div class="pipeline-node is-active">
+            <div class="pipeline-node-icon"><i data-lucide="heart-pulse"></i></div>
+            <h4>MAX30102</h4>
+            <p>Optical PPG Heart Rate &amp; SpO2</p>
+          </div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-icon"><i data-lucide="cpu"></i></div>
+            <h4>ESP32 NODE</h4>
+            <p>Edge Filtering &amp; BLE/Wi-Fi</p>
+          </div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-icon"><i data-lucide="server"></i></div>
+            <h4>BACKEND API</h4>
+            <p>REST / WebSocket Ingest</p>
+          </div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-icon"><i data-lucide="atom"></i></div>
+            <h4>AI PROCESSING</h4>
+            <p>Classical + Experimental QML</p>
+          </div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-icon"><i data-lucide="user-check"></i></div>
+            <h4>3D HOLOGRAM</h4>
+            <p>Organ Highlight &amp; State</p>
+          </div>
+          <div class="pipeline-node">
+            <div class="pipeline-node-icon"><i data-lucide="layout-dashboard"></i></div>
+            <h4>DASHBOARD</h4>
+            <p>Charts, Risk &amp; Explainability</p>
+          </div>
+        </div>
+
+        <div class="hardware-sensors-grid">
+          <div class="sensor-chip-card">
+            <span class="badge badge-cyan" style="margin-bottom:8px;">MAX30102 PPG</span>
+            <h4 style="font-size:0.92rem;margin-bottom:4px;">Pulse &amp; SpO2 Sensor</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);">Red/IR photoplethysmography sampling at 100 Hz via I2C.</p>
+          </div>
+          <div class="sensor-chip-card">
+            <span class="badge badge-cyan" style="margin-bottom:8px;">AD8232 ECG</span>
+            <h4 style="font-size:0.92rem;margin-bottom:4px;">Single-Lead ECG Module</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);">Biopotential instrumentation amplifier for R-peak &amp; HRV extraction.</p>
+          </div>
+          <div class="sensor-chip-card">
+            <span class="badge badge-purple" style="margin-bottom:8px;">TEMP PROBE</span>
+            <h4 style="font-size:0.92rem;margin-bottom:4px;">Skin / Core Thermal</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);">High-precision digital thermometry for baseline trend tracking.</p>
+          </div>
+          <div class="sensor-chip-card">
+            <span class="badge badge-emerald" style="margin-bottom:8px;">VALIDATED BP</span>
+            <h4 style="font-size:0.92rem;margin-bottom:4px;">Oscillometric Cuff</h4>
+            <p style="font-size:0.78rem;color:var(--text-secondary);">Clinical-grade systolic/diastolic sync via BLE or manual entry.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="qx-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;">
+            <div class="brand-mark"><i data-lucide="shield-plus" style="width:18px;height:18px;"></i></div>
+            <div class="brand-text">
+              <span class="brand-name">Q-SHIELD X</span>
+              <span class="brand-sub">Quantum Bio-Intelligence</span>
+            </div>
+          </a>
+          <p style="font-size:0.84rem;color:var(--text-secondary);max-width:340px;">
+            Futuristic 3D Human Intelligence &amp; Hybrid Quantum AI Healthcare Platform prototype. Visuals and demo metrics are illustrative until paired with validated clinical APIs and sensors.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>3D EXPLORATION</h4>
+          <ul>
+            <li><a href="human-body.html">3D Holographic Body</a></li>
+            <li><a href="human-body.html?organ=brain">Brain (Q-NEURO)</a></li>
+            <li><a href="human-body.html?organ=heart">Heart (Q-HEART)</a></li>
+            <li><a href="human-body.html?organ=lungs">Lungs (Q-RESPIRA)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>AI &amp; QUANTUM</h4>
+          <ul>
+            <li><a href="quantum-ai.html">Quantum AI Lab</a></li>
+            <li><a href="explain-ai.html">Q-Explain AI</a></li>
+            <li><a href="risk-engine.html">Q-Risk Engine</a></li>
+            <li><a href="reports.html">Q-Report Intelligence</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>CARE PLATFORM</h4>
+          <ul>
+            <li><a href="dashboard.html">Patient Dashboard</a></li>
+            <li><a href="heartbeat.html">Heartbeat &amp; Sensors</a></li>
+            <li><a href="chatbot.html">Q-Care Assistant</a></li>
+            <li><a href="doctors.html">Doctor Discovery</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Q-SHIELD X Research Prototype. Educational &amp; Demonstration Platform.</span>
+        <span>Not a medical device. Always consult licensed clinicians for diagnosis or emergency care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Q-SHIELD X Modules -->
+  <script src="js/main.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/quantum-scene.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

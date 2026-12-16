@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-Care AI Healthcare Assistant | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html">Q-Report Intelligence</a>
+            <a href="explain-ai.html">Q-Explain AI</a>
+            <a href="risk-engine.html">Q-Risk Engine</a>
+            <a href="chatbot.html">Q-Care Assistant</a>
+            <a href="doctors.html">Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a><a href="human-body.html">3D Human Body</a><a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a><a href="quantum-ai.html">Quantum AI</a><a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a><a href="risk-engine.html">Risk Engine</a><a href="chatbot.html">Q-Care</a><a href="doctors.html">Doctors</a>
+  </nav>
+
+  <section class="page-hero-band">
+    <div class="container">
+      <div class="page-hero-row">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>Q-CARE // HOLOGRAPHIC AI HEALTHCARE ASSISTANT</div>
+          <h1 class="section-title" style="margin-bottom:8px;">Q-Care Conversational Intelligence</h1>
+          <p class="section-subtitle">Voice-enabled health education, first-aid guidance, lab literacy, and automatic emergency red-flag escalation.</p>
+        </div>
+        <span class="badge badge-cyan">NON-DIAGNOSTIC SAFETY GUARDRAILS</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="chat-layout">
+      <!-- Left: 3D Holographic AI Avatar & Suggested Prompts -->
+      <aside style="display:flex;flex-direction:column;gap:18px;">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Holographic AI Core</h3>
+            <span class="badge badge-purple">NEURAL AVATAR</span>
+          </div>
+          <div class="chat-avatar-stage" id="chatAvatarStage"></div>
+          <div style="display:flex;gap:8px;justify-content:space-between;">
+            <button type="button" id="ttsToggleBtn" class="btn btn-secondary btn-sm" style="flex:1;">
+              <i data-lucide="volume-2" style="width:15px;height:15px;"></i><span>Voice Output</span>
+            </button>
+            <button type="button" id="clearChatBtn" class="btn btn-ghost btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Suggested Questions</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left;white-space:normal;" data-suggested-q="What does HRV RMSSD measure?">What does HRV RMSSD measure?</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left;white-space:normal;" data-suggested-q="How is SpO2 measured and what affects accuracy?">How is SpO2 measured?</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left;white-space:normal;" data-suggested-q="What should I do for minor first aid burn care?">First-aid guidance for minor burns</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left;white-space:normal;border-color:rgba(239,68,68,0.35);" data-suggested-q="I have chest pain and shortness of breath">Test Emergency Escalation (Chest Pain)</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Chat Window -->
+      <section class="chat-window" aria-label="Q-Care Conversation">
+        <div id="emergencyBanner" class="emergency-escalation-box" role="alert">
+          <div>
+            <strong>EMERGENCY ESCALATION ACTIVE:</strong> Potential red-flag symptoms detected. Please call local emergency services (112 / 911) immediately.
+          </div>
+          <a href="doctors.html" class="btn btn-sm" style="background:#ef4444;color:#fff;">Urgent Contacts</a>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <form id="chatForm" class="chat-input-bar">
+          <button type="button" id="voiceInputBtn" class="icon-btn" title="Voice Input (Speech-to-Text)" aria-label="Voice Input">
+            <i data-lucide="mic" style="width:18px;height:18px;"></i>
+          </button>
+          <input type="text" id="chatInput" class="form-control" placeholder="Ask about vitals, lab terms, or general wellness..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary btn-sm">
+            <span>Send</span>
+            <i data-lucide="send" style="width:15px;height:15px;"></i>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

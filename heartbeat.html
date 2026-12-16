@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-Heart &amp; Hardware Telemetry | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html">Q-Report Intelligence</a>
+            <a href="explain-ai.html">Q-Explain AI</a>
+            <a href="risk-engine.html">Q-Risk Engine</a>
+            <a href="chatbot.html">Q-Care Assistant</a>
+            <a href="doctors.html">Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a><a href="human-body.html">3D Human Body</a><a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a><a href="quantum-ai.html">Quantum AI</a><a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a><a href="risk-engine.html">Risk Engine</a><a href="chatbot.html">Q-Care</a><a href="doctors.html">Doctors</a>
+  </nav>
+
+  <section class="page-hero-band">
+    <div class="container">
+      <div class="page-hero-row">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>Q-HEALTH MONITOR // Q-HEART &amp; Q-RESPIRA</div>
+          <h1 class="section-title" style="margin-bottom:8px;">Cardiac &amp; Sensor Telemetry Console</h1>
+          <p class="section-subtitle">Real-time ECG visualization, pulse history, HRV analysis, and ESP32 hardware ingestion architecture.</p>
+        </div>
+        <span class="badge badge-amber">ILLUSTRATIVE ECG &amp; DEMO SENSOR VALUES</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:24px;">
+    <div class="two-col-console" style="padding:0;">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>Interactive 3D Heart Model</h3>
+          <a href="human-body.html?organ=heart" class="btn btn-secondary btn-sm">Full 3D Explorer</a>
+        </div>
+        <div class="mini-body-canvas-wrap" id="heartFocus3D" style="height:360px;" aria-label="Interactive 3D heart-only anatomy model"></div>
+        <div class="disclaimer-banner">
+          <i data-lucide="info" style="width:17px;height:17px;flex-shrink:0;"></i>
+          <span>3D anatomy is educational and illustrative. Live ECG &amp; HRV metrics activate when AD8232/MAX30102 streams reliable RR intervals.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Simulated Single-Lead ECG Waveform (AD8232 Ready)</h3>
+            <span class="badge badge-cyan">100 Hz Buffer</span>
+          </div>
+          <div class="chart-box" style="height:190px;"><canvas id="liveEcgChart"></canvas></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>7-Day Resting Pulse &amp; SpO2 History (Demo)</h3>
+            <span class="badge badge-emerald">Quality: 98%</span>
+          </div>
+          <div class="chart-box" style="height:190px;"><canvas id="pulseHistoryChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel-card" aria-labelledby="heart-quotes-title">
+      <div class="panel-header">
+        <h3 id="heart-quotes-title">Heart Notes</h3>
+        <span class="badge badge-cyan">A MOMENT TO PAUSE</span>
+      </div>
+      <div class="heartbeat-quote-grid">
+        <blockquote class="heartbeat-quote">“Every heartbeat is a quiet reminder that life keeps moving.”</blockquote>
+        <blockquote class="heartbeat-quote">“Strength grows one steady beat at a time.”</blockquote>
+        <blockquote class="heartbeat-quote">“Find your rhythm, and keep moving forward.”</blockquote>
+      </div>
+    </section>
+
+    <section class="pipeline-stage" id="hardware">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h3>Hardware-to-Hologram Data Distinction</h3>
+        <span class="badge badge-cyan">MAX30102 → ESP32 → BACKEND → AI → HOLOGRAM → DASHBOARD</span>
+      </div>
+      <div class="hardware-sensors-grid">
+        <div class="sensor-chip-card">
+          <span class="badge badge-emerald">MEASURED WHEN PAIRED</span>
+          <h4 style="margin:8px 0 4px;">MAX30102 PPG</h4>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">Optical pulse rate &amp; SpO2 via I2C bus to ESP32.</p>
+        </div>
+        <div class="sensor-chip-card">
+          <span class="badge badge-emerald">MEASURED WHEN PAIRED</span>
+          <h4 style="margin:8px 0 4px;">AD8232 ECG</h4>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">Analog biopotential lead for R-R interval HRV computation.</p>
+        </div>
+        <div class="sensor-chip-card">
+          <span class="badge badge-purple">MEASURED WHEN PAIRED</span>
+          <h4 style="margin:8px 0 4px;">Digital Temp + BP</h4>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">Skin temperature &amp; validated oscillometric BP cuff sync.</p>
+        </div>
+        <div class="sensor-chip-card">
+          <span class="badge badge-amber">CURRENTLY SIMULATED</span>
+          <h4 style="margin:8px 0 4px;">Hologram &amp; Charts</h4>
+          <p style="font-size:0.8rem;color:var(--text-secondary);">Fallback demo waveform shown until hardware endpoint connects.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.QXCharts.initHeartbeatCharts();
+      const stage = document.getElementById('heartFocus3D');
+      if (stage && window.QXHumanHologram) {
+        new window.QXHumanHologram(stage, {
+          initialOrgan: 'heart',
+          compact: true,
+          autoRotate: true,
+          focusOnly: true,
+          heartModelUrl: 'assets/models/human-heart-cutaway.glb'
+        });
+      }
+    });
+  </script>
+</body>
+</html>

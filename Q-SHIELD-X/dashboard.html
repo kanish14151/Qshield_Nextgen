@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">Q-SHIELD X</span>
+          <span class="brand-sub">Quantum Bio-Intelligence</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html"><i data-lucide="file-scan" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Report Intelligence</a>
+            <a href="explain-ai.html"><i data-lucide="brain-circuit" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Explain AI</a>
+            <a href="risk-engine.html"><i data-lucide="activity" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Risk Engine</a>
+            <a href="chatbot.html"><i data-lucide="bot" style="width:16px;height:16px;color:var(--cyan);"></i>Q-Care Assistant</a>
+            <a href="doctors.html"><i data-lucide="stethoscope" style="width:16px;height:16px;color:var(--cyan);"></i>Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a>
+    <a href="human-body.html">3D Human Body</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a>
+    <a href="quantum-ai.html">Quantum AI</a>
+    <a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a>
+    <a href="risk-engine.html">Risk Engine</a>
+    <a href="chatbot.html">Q-Care</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="login.html">Sign In</a>
+  </nav>
+
+  <div class="dash-shell">
+    <!-- Dashboard Sidebar -->
+    <aside class="dash-sidebar">
+      <div class="patient-mini-card">
+        <div class="patient-avatar">AR</div>
+        <div>
+          <div style="font-weight:600;font-size:0.92rem;">Aarav Rao</div>
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--cyan);">ID: QX-2026-0418 • DEMO</div>
+        </div>
+      </div>
+
+      <div class="dash-nav-group">
+        <div class="dash-nav-label">OVERVIEW</div>
+        <a href="dashboard.html" class="dash-nav-link active"><i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i>Health Overview</a>
+        <a href="human-body.html" class="dash-nav-link"><i data-lucide="scan-face" style="width:17px;height:17px;"></i>3D Human Explorer</a>
+        <a href="heartbeat.html" class="dash-nav-link"><i data-lucide="heart-pulse" style="width:17px;height:17px;"></i>Heartbeat &amp; Sensors</a>
+      </div>
+
+      <div class="dash-nav-group">
+        <div class="dash-nav-label">INTELLIGENCE</div>
+        <a href="reports.html" class="dash-nav-link"><i data-lucide="file-text" style="width:17px;height:17px;"></i>Medical Reports</a>
+        <a href="risk-engine.html" class="dash-nav-link"><i data-lucide="shield-alert" style="width:17px;height:17px;"></i>Q-Risk Overview</a>
+        <a href="explain-ai.html" class="dash-nav-link"><i data-lucide="brain-circuit" style="width:17px;height:17px;"></i>AI Explanations</a>
+        <a href="quantum-ai.html" class="dash-nav-link"><i data-lucide="atom" style="width:17px;height:17px;"></i>Quantum ML Lab</a>
+      </div>
+
+      <div class="dash-nav-group">
+        <div class="dash-nav-label">CARE &amp; SUPPORT</div>
+        <a href="chatbot.html" class="dash-nav-link"><i data-lucide="bot" style="width:17px;height:17px;"></i>Q-Care Assistant</a>
+        <a href="doctors.html" class="dash-nav-link"><i data-lucide="stethoscope" style="width:17px;height:17px;"></i>Doctor Discovery</a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <span class="badge badge-amber" style="margin-bottom:6px;">DEMO TELEMETRY MODE — NO LIVE HARDWARE CONNECTED</span>
+          <h1 style="font-size:1.65rem;">Patient Health Intelligence Console</h1>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="toggleDemoStreamBtn" class="btn btn-secondary btn-sm">Pause Demo Stream</button>
+          <a href="reports.html" class="btn btn-primary btn-sm">Upload Medical Report</a>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Heart Rate (MAX30102 Sim)</span><i data-lucide="heart-pulse" style="width:18px;height:18px;color:var(--rose);"></i></div>
+          <div class="kpi-value" id="kpiHeartRate">72 BPM</div>
+          <div class="kpi-meta"><span>Resting Baseline</span><span class="badge badge-emerald">DEMO</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Oxygen Saturation</span><i data-lucide="wind" style="width:18px;height:18px;color:var(--cyan);"></i></div>
+          <div class="kpi-value" id="kpiSpO2">98.4%</div>
+          <div class="kpi-meta"><span>Optical SpO2</span><span class="badge badge-cyan">DEMO</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>HRV (RMSSD)</span><i data-lucide="activity" style="width:18px;height:18px;color:var(--quantum-purple);"></i></div>
+          <div class="kpi-value" id="kpiHrv">48 ms</div>
+          <div class="kpi-meta"><span>AD8232 Lead Ready</span><span class="badge badge-purple">DEMO</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Q-Risk Composite</span><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--emerald);"></i></div>
+          <div class="kpi-value">14% Low</div>
+          <div class="kpi-meta"><span>Uncertainty ±5%</span><span class="badge badge-amber">SIMULATED</span></div>
+        </div>
+      </section>
+
+      <!-- Charts + Mini 3D Human Body -->
+      <section class="dash-grid-2">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Heartbeat &amp; HRV Telemetry Trend</h3>
+            <a href="heartbeat.html" class="btn btn-ghost btn-sm">Open Q-Heart</a>
+          </div>
+          <div class="chart-box"><canvas id="dashHeartChart"></canvas></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>3D Mini Human Twin</h3>
+            <span id="dashOrganFocusLabel" class="badge badge-cyan">Full Body Overview</span>
+          </div>
+          <div class="mini-body-canvas-wrap" id="dashMiniBodyStage"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="brain">Brain</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="heart">Heart</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="lungs">Lungs</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="liver">Liver</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-dash-organ="kidneys">Kidneys</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-dash-organ="reset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Risk, Sensors, Reports & Notifications -->
+      <section class="dash-grid-3">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Organ Risk Distribution</h3>
+            <a href="risk-engine.html" class="btn btn-ghost btn-sm">Details</a>
+          </div>
+          <div class="chart-box" style="height:210px;"><canvas id="dashRiskChart"></canvas></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Connected Sensors &amp; Quality</h3>
+            <span class="badge badge-amber">SIMULATED NODE</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:0.84rem;">
+            <div class="organ-param-box" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>ESP32 + MAX30102</strong><div style="font-size:0.74rem;color:var(--text-secondary);">PPG Optical Pulse &amp; SpO2</div></div>
+              <span class="badge badge-cyan">Standby</span>
+            </div>
+            <div class="organ-param-box" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>AD8232 ECG Lead</strong><div style="font-size:0.74rem;color:var(--text-secondary);">Single-lead R-peak capture</div></div>
+              <span class="badge badge-purple">Simulated</span>
+            </div>
+            <div class="organ-param-box" style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>Validated BP Cuff</strong><div style="font-size:0.74rem;color:var(--text-secondary);">Last Demo: 118/76 mmHg</div></div>
+              <span class="badge badge-emerald">Synced</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>System Notifications</h3>
+            <span class="badge badge-cyan">3 Alerts</span>
+          </div>
+          <div class="notification-item">
+            <strong>OCR Lab Sync Complete</strong>
+            <div style="color:var(--text-secondary);font-size:0.76rem;">Lipid &amp; CBC demo panel parsed (LDL 108 mg/dL).</div>
+          </div>
+          <div class="notification-item warn">
+            <strong>Explain AI Note</strong>
+            <div style="color:var(--text-secondary);font-size:0.76rem;">LDL slightly elevated contribution (+0.09 SHAP in demo model).</div>
+          </div>
+          <div class="notification-item">
+            <strong>Cardiology Tele-Slot Open</strong>
+            <div style="color:var(--text-secondary);font-size:0.76rem;">Dr. Meera Nair available tomorrow • <a href="doctors.html" style="color:var(--cyan);">View</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Report History + Quick Q-Care + Doctors -->
+      <section class="dash-grid-2">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Medical Report History (Demo)</h3>
+            <a href="reports.html" class="btn btn-secondary btn-sm">Upload New</a>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Document</th><th>Date</th><th>Markers</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Comprehensive_Metabolic_Demo.pdf</td><td>2026-12-10</td><td>Glucose, eGFR, ALT</td><td><span class="badge badge-emerald">Parsed</span></td></tr>
+                <tr><td>Lipid_Cardio_Panel_Demo.pdf</td><td>2026-11-28</td><td>LDL, HDL, Triglycerides</td><td><span class="badge badge-amber">1 Borderline</span></td></tr>
+                <tr><td>Thyroid_Profile_Demo.jpg</td><td>2026-11-02</td><td>TSH, Free T4</td><td><span class="badge badge-emerald">Parsed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Quick Q-CARE Assistant</h3>
+            <a href="chatbot.html" class="btn btn-ghost btn-sm">Full Voice Chat</a>
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">Ask a general wellness or report terminology question. Non-diagnostic guidance only.</p>
+          <form id="dashQuickCareForm" style="display:flex;gap:10px;">
+            <input type="text" id="dashQuickCareInput" class="form-control" placeholder="e.g. What does HRV RMSSD measure?" />
+            <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+          </form>
+          <div id="dashQuickCareReply" style="font-size:0.84rem;color:var(--text-secondary);min-height:36px;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

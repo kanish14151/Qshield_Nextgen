@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Discovery &amp; Telehealth | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html">Q-Report Intelligence</a>
+            <a href="explain-ai.html">Q-Explain AI</a>
+            <a href="risk-engine.html">Q-Risk Engine</a>
+            <a href="chatbot.html">Q-Care Assistant</a>
+            <a href="doctors.html">Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menu"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="index.html">Home</a><a href="human-body.html">3D Human Body</a><a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a><a href="quantum-ai.html">Quantum AI</a><a href="reports.html">Reports</a>
+    <a href="explain-ai.html">Explain AI</a><a href="risk-engine.html">Risk Engine</a><a href="chatbot.html">Q-Care</a><a href="doctors.html">Doctors</a>
+  </nav>
+
+  <section class="page-hero-band">
+    <div class="container">
+      <div class="page-hero-row">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>CLINICAL NETWORK // SPECIALIST DISCOVERY</div>
+          <h1 class="section-title" style="margin-bottom:8px;">Verified Specialist Directory (Demo)</h1>
+          <p class="section-subtitle">Connect Q-Risk escalations and OCR report summaries with board-certified specialists.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="search" id="docSearch" class="form-control" style="width:220px;" placeholder="Search name or specialty..." />
+          <select id="docSpecFilter" class="form-control" style="width:180px;">
+            <option value="all">All Specialties</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Pulmonology">Pulmonology</option>
+            <option value="Internal Medicine">Internal Medicine</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:28px;padding-bottom:64px;">
+    <div id="doctorsGrid" class="modules-grid"></div>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const doctors = [
+        { name: 'Dr. Meera Nair, MD', spec: 'Cardiology', exp: '14 yrs • Electrophysiology', mode: 'Telehealth & Clinic', slot: 'Tomorrow 10:30 AM', organ: 'Q-HEART' },
+        { name: 'Dr. Arjun Kulkarni, DM', spec: 'Neurology', exp: '11 yrs • Autonomic Disorders', mode: 'Telehealth Ready', slot: 'Today 4:00 PM', organ: 'Q-NEURO' },
+        { name: 'Dr. Elena Rostova, MD', spec: 'Pulmonology', exp: '16 yrs • Respiratory Care', mode: 'Clinic & Video', slot: 'Thu 11:15 AM', organ: 'Q-RESPIRA' },
+        { name: 'Dr. Siddharth Verma, MD', spec: 'Internal Medicine', exp: '9 yrs • Metabolic & Lab Review', mode: 'Telehealth Ready', slot: 'Today 6:30 PM', organ: 'Q-REPORT' },
+        { name: 'Dr. Priya Menon, MD', spec: 'Cardiology', exp: '12 yrs • Preventive Cardiology', mode: 'Video Consult', slot: 'Fri 9:00 AM', organ: 'Q-RISK' },
+        { name: 'Dr. Daniel Cho, MD', spec: 'Internal Medicine', exp: '15 yrs • Renal & Hepatology', mode: 'Clinic & Video', slot: 'Mon 2:00 PM', organ: 'Q-RENAL' }
+      ];
+
+      const grid = document.getElementById('doctorsGrid');
+      const search = document.getElementById('docSearch');
+      const filter = document.getElementById('docSpecFilter');
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const s = filter.value;
+        const list = doctors.filter((d) => {
+          const matchSpec = s === 'all' || d.spec === s;
+          const matchQ = !q || d.name.toLowerCase().includes(q) || d.spec.toLowerCase().includes(q) || d.exp.toLowerCase().includes(q);
+          return matchSpec && matchQ;
+        });
+
+        grid.innerHTML = list
+          .map(
+            (d) => `
+          <article class="module-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="badge badge-cyan">${d.spec}</span>
+              <span class="badge badge-purple">${d.organ}</span>
+            </div>
+            <h3 style="margin-bottom:4px;">${window.QX.escapeHtml(d.name)}</h3>
+            <p style="margin-bottom:10px;">${window.QX.escapeHtml(d.exp)}</p>
+            <div class="organ-param-box" style="margin-bottom:16px;">
+              <div class="organ-param-lbl">${window.QX.escapeHtml(d.mode)}</div>
+              <div style="font-size:0.86rem;color:#6ee7b7;font-weight:600;">Next Slot: ${window.QX.escapeHtml(d.slot)}</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm book-doc-btn" data-doc="${window.QX.escapeHtml(d.name)}">Request Demo Consult</button>
+          </article>
+        `
+          )
+          .join('');
+
+        grid.querySelectorAll('.book-doc-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            window.QX.toast(`Consult request queued for ${btn.dataset.doc} (Demo)`);
+          });
+        });
+      }
+
+      search.addEventListener('input', render);
+      filter.addEventListener('change', render);
+      render();
+    });
+  </script>
+</body>
+</html>

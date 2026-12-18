@@ -22,17 +22,32 @@
       if (!this.baseUrl) {
         return { ok: false, simulated: true, endpoint, data: null };
       }
-      const res = await fetch(this.baseUrl + endpoint, {
-        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-        ...options
-      });
-      if (!res.ok) {
-        const error = await res.json().catch(() => null);
-        throw new Error(
-          typeof error?.error === 'string' ? error.error : `API ${res.status}: ${res.statusText}`
-        );
+      const url = `${this.baseUrl.replace(/\/$/, '')}/${String(endpoint).replace(/^\//, '')}`;
+      const headers = new Headers(options.headers || {});
+      if (options.body != null && !headers.has('Content-Type') && !(options.body instanceof FormData)) {
+        headers.set('Content-Type', 'application/json');
       }
-      return { ok: true, simulated: false, data: await res.json() };
+      const res = await fetch(url, { ...options, headers });
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await res.json().catch(() => null)
+        : await res.text().catch(() => '');
+      if (!res.ok) {
+        const detail = data?.detail ?? data?.error ?? data?.message;
+        let message;
+        if (typeof detail === 'string') {
+          message = detail;
+        } else if (Array.isArray(detail)) {
+          message = detail.map((item) => {
+            const field = Array.isArray(item?.loc) ? item.loc.filter((part) => part !== 'body').join('.') : '';
+            return `${field ? `${field}: ` : ''}${item?.msg || 'Invalid value'}`;
+          }).join('; ');
+        } else if (typeof data === 'string' && data.trim()) {
+          message = data.trim();
+        }
+        throw new Error(message || `API ${res.status}: ${res.statusText}`);
+      }
+      return { ok: true, simulated: false, data };
     }
   };
 
@@ -188,6 +203,63 @@
     setTimeout(() => loader.classList.add('is-hidden'), 2200);
   }
 
+  function initModuleSidebar() {
+    const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (path === 'human-body.html' || path === 'login.html' || !document.querySelector('.qx-navbar')) return;
+
+    const sidebar = document.createElement('aside');
+    sidebar.className = 'qx-module-sidebar';
+    sidebar.setAttribute('aria-label', 'Module overview navigation');
+    sidebar.innerHTML = `
+      <div class="qx-module-sidebar-heading"><i data-lucide="layout-grid" aria-hidden="true"></i><span>MODULE OVERVIEW</span></div>
+      <div class="qx-module-sidebar-group">
+        <div class="qx-module-sidebar-label">OVERVIEW</div>
+        <a href="dashboard.html" data-module-page="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Health Overview</span></a>
+        <a href="human-body.html" data-module-page="human-body.html"><i data-lucide="scan-face"></i><span>3D Human Explorer</span></a>
+        <a href="heartbeat.html" data-module-page="heartbeat.html"><i data-lucide="heart-pulse"></i><span>Heartbeat &amp; Sensors</span></a>
+      </div>
+      <div class="qx-module-sidebar-group">
+        <div class="qx-module-sidebar-label">INTELLIGENCE</div>
+        <a href="reports.html" data-module-page="reports.html"><i data-lucide="file-text"></i><span>Medical Reports</span></a>
+        <a href="risk-engine.html" data-module-page="risk-engine.html"><i data-lucide="shield-alert"></i><span>Q-Risk Overview</span></a>
+        <a href="explain-ai.html" data-module-page="explain-ai.html"><i data-lucide="brain-circuit"></i><span>AI Explanations</span></a>
+        <a href="quantum-ai.html" data-module-page="quantum-ai.html"><i data-lucide="atom"></i><span>Quantum ML Lab</span></a>
+      </div>
+      <div class="qx-module-sidebar-group">
+        <div class="qx-module-sidebar-label">CARE &amp; SUPPORT</div>
+        <a href="chatbot.html" data-module-page="chatbot.html"><i data-lucide="bot"></i><span>Q-Care Assistant</span></a>
+        <a href="doctors.html" data-module-page="doctors.html"><i data-lucide="stethoscope"></i><span>Doctor Discovery</span></a>
+      </div>
+      <div class="qx-module-sidebar-group">
+        <div class="qx-module-sidebar-label">SYSTEM</div>
+        <a href="db-status.html" data-module-page="db-status.html"><i data-lucide="database"></i><span>Database Status</span></a>
+      </div>`;
+
+    const activeLink = sidebar.querySelector(`[data-module-page="${path}"]`);
+    if (activeLink) {
+      activeLink.classList.add('active');
+      activeLink.setAttribute('aria-current', 'page');
+    }
+
+    if (path === 'dashboard.html' && document.querySelector('.dash-sidebar')) {
+      const dashboardSidebar = document.querySelector('.dash-sidebar');
+      const systemGroup = sidebar.querySelector('.qx-module-sidebar-group:last-child');
+      dashboardSidebar.appendChild(systemGroup);
+      const systemLabel = systemGroup.querySelector('.qx-module-sidebar-label');
+      systemLabel.className = 'dash-nav-label';
+      systemGroup.className = 'dash-nav-group';
+      const statusLink = systemGroup.querySelector('a');
+      statusLink.className = 'dash-nav-link';
+      statusLink.querySelector('i').setAttribute('style', 'width:17px;height:17px;');
+      return;
+    }
+
+    sidebar.classList.add('qx-module-sidebar-fixed');
+    document.body.classList.add('has-qx-module-sidebar');
+    document.body.insertBefore(sidebar, document.body.firstChild);
+    global.QX?.refreshIcons(sidebar);
+  }
+
   function initNavbar() {
     const navbar = document.querySelector('.qx-navbar');
     if (navbar) {
@@ -311,6 +383,7 @@
     initLanguageControl();
     initLoader();
     initNavbar();
+    initModuleSidebar();
     initRevealFallback();
     refreshIcons();
   });

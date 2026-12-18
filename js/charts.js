@@ -181,36 +181,54 @@
     return ecgChart;
   }
 
-  function initQuantumChart() {
-    const ctx = document.getElementById('quantumCompareChart');
-    if (!ctx || !global.Chart) return null;
+  function initQuantumCharts() {
+    if (!global.Chart) return null;
+    const accuracyCtx = document.getElementById('quantumAccuracyChart');
+    const lossCtx = document.getElementById('quantumLossChart');
+    if (!accuracyCtx || !lossCtx) return null;
 
-    return new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: ['AUROC (Simulated)', 'F1-Score (Simulated)', 'Calibration (1-Brier)'],
-        datasets: [
-          {
-            label: 'Classical ML Baseline (XGBoost/LR)',
-            data: [0.89, 0.85, 0.91],
-            backgroundColor: 'rgba(59, 130, 246, 0.72)',
-            borderRadius: 6
-          },
-          {
-            label: 'Experimental Hybrid VQC + Kernel (Simulated)',
-            data: [0.88, 0.84, 0.89],
-            backgroundColor: 'rgba(139, 92, 246, 0.75)',
-            borderRadius: 6
-          }
-        ]
+    const commonLineOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: '#cbd5e1', font: { family: 'Inter, sans-serif', size: 11 } } },
+        tooltip: { backgroundColor: 'rgba(4, 11, 26, 0.94)', borderColor: 'rgba(0, 240, 255, 0.4)', borderWidth: 1, titleColor: '#f8fafc', bodyColor: '#cbd5e1' }
       },
-      options: baseOptions({
-        scales: {
-          x: { ticks: { color: '#cbd5e1' }, grid: { display: false } },
-          y: { min: 0.6, max: 1.0, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } }
-        }
-      })
+      scales: {
+        x: { title: { display: true, text: 'Training epoch', color: '#94a3b8' }, ticks: { color: '#94a3b8', precision: 0 }, grid: { color: 'rgba(148, 163, 184, 0.08)' } },
+        y: { min: 0, max: 1, ticks: { color: '#94a3b8', callback: (value) => `${Math.round(value * 100)}%` }, grid: { color: 'rgba(148, 163, 184, 0.1)' } }
+      }
+    };
+    const makeDataset = (label, color) => ({
+      label,
+      data: [],
+      borderColor: color,
+      backgroundColor: color,
+      pointRadius: 3,
+      pointHoverRadius: 5,
+      borderWidth: 2,
+      tension: 0.2,
+      fill: false
     });
+
+    const accuracy = new Chart(accuracyCtx, {
+      type: 'line',
+      data: { labels: [], datasets: [makeDataset('Training accuracy', '#22d3ee'), makeDataset('Validation accuracy', '#a78bfa')] },
+      options: commonLineOptions
+    });
+    const loss = new Chart(lossCtx, {
+      type: 'line',
+      data: { labels: [], datasets: [makeDataset('Training MSE', '#22d3ee'), makeDataset('Validation MSE', '#fbbf24')] },
+      options: {
+        ...commonLineOptions,
+        scales: {
+          ...commonLineOptions.scales,
+          y: { beginAtZero: true, ticks: { color: '#94a3b8', callback: (value) => Number(value).toFixed(2) }, grid: { color: 'rgba(148, 163, 184, 0.1)' } }
+        }
+      }
+    });
+    return { accuracy, loss };
   }
 
   function initExplainCharts() {
@@ -296,7 +314,7 @@
   global.QXCharts = {
     initDashboardCharts,
     initHeartbeatCharts,
-    initQuantumChart,
+    initQuantumCharts,
     initExplainCharts,
     initRiskChart
   };

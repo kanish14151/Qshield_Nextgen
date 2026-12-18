@@ -8,7 +8,7 @@ A futuristic 3D holographic human anatomy and healthcare intelligence multi-page
 3. Open `http://127.0.0.1:3000/`. FastAPI serves both the site and its API; opening the HTML through `file://` or a separate static server will not connect registration to MySQL.
 
 ## Run the FastAPI app with MySQL and Groq
-The FastAPI server serves the website, accepts registrations at `POST /add-user`, saves dashboard health details at `POST /api/patient-details`, proxies `/api/care/chat` to Groq, and exposes `/api/health/mysql` for a connection check. Registration stores only a name and email; it does not store passwords or provide real authentication. Successful Q-Care exchanges are stored in `qx_chat_history`, and the dashboard collector writes profile and health-history details to `patient_details`. All three tables are defined in `database.sql`; run the updated SQL file against the selected schema before using the collector.
+The FastAPI server serves the website, accepts registrations at `POST /add-user`, saves dashboard health details at `POST /api/patient-details`, proxies `/api/care/chat` to Groq, and exposes `/api/health/mysql` for a connection check. Open `/db-status.html` for a readable MySQL connection status with host, port, and schema; SQLite is shown as not configured because this app uses MySQL. The Quantum AI page calls `POST /api/quantum/train` to train a PennyLane variational quantum classifier on a deterministic synthetic dataset using the local `default.qubit` statevector simulator. This is not a clinical model or a quantum-hardware run. Registration stores only a name and email; it does not store passwords or provide real authentication. Successful Q-Care exchanges are stored in `qx_chat_history`, and the dashboard collector writes profile and health-history details to `patient_details`. All three tables are defined in `database.sql`; run the updated SQL file against the selected schema before using the collector.
 
 The dashboard collector is an unauthenticated prototype and does not encrypt health details. Use fictitious data only; do not expose the app publicly or enter real personal or health information.
 
@@ -48,7 +48,7 @@ For deployment, use an HTTPS reverse proxy, leave database and Groq credentials 
 - `heartbeat.html`: Q-HEART & Q-HEALTH MONITOR with simulated ECG trace, an auto-rotating realistic 3D cutaway heart with animated pulse, and MAX30102/AD8232 hardware distinction.
 - `server.py`: FastAPI server, user registration endpoint, server-side Groq chat proxy, and MySQL health check.
 - `database.sql`: Creates the `users`, `qx_chat_history`, and `patient_details` tables.
-- `quantum-ai.html`: 3D Quantum circuit & qubit visualization with simulated VQC and Quantum Kernel benchmarks.
+- `quantum-ai.html` and `pennylane_model.py`: PennyLane variational quantum classifier with angle encoding, strongly entangling layers, simulator-based gradient training, and synthetic training/validation metrics.
 - `reports.html`: Q-REPORT INTELLIGENCE with drag-and-drop PDF/image upload, 3D document laser scanner, simulated OCR stages, and structured lab range table.
 - `explain-ai.html` & `risk-engine.html`: Connected SHAP/LIME explainability and calibrated risk estimation simulator with uncertainty bounds and limitations.
 - `chatbot.html`: Q-CARE holographic AI assistant with Web Speech API voice input, TTS, typing indicator, local history, and emergency red-flag escalation.

@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261218-sidebar-topbar" />
   <link rel="stylesheet" href="css/dashboard.css" />
   <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261218-sidebar-topbar" />
 </head>
 <body>
   <div class="quantum-grid-bg" aria-hidden="true"></div>
@@ -58,9 +58,9 @@
         <div>
           <div class="eyebrow"><span class="dot"></span>HYBRID Q-ML ENGINE // EXPERIMENTAL RESEARCH LAB</div>
           <h1 class="section-title" style="margin-bottom:8px;">3D Quantum Intelligence Environment</h1>
-          <p class="section-subtitle">Interactive VQC &amp; Quantum Kernel visualization paired with transparent classical ML benchmarking.</p>
+          <p class="section-subtitle">Train a variational quantum classifier with PennyLane and inspect its performance on a reproducible synthetic dataset.</p>
         </div>
-        <span class="badge badge-purple">SIMULATED QUANTUM EXPERIMENTS ONLY</span>
+        <span class="badge badge-purple">PENNYLANE STATEVECTOR SIMULATOR</span>
       </div>
     </div>
   </section>
@@ -68,7 +68,7 @@
   <main class="container" style="padding-top:28px;padding-bottom:64px;display:flex;flex-direction:column;gap:26px;">
     <div class="disclaimer-banner">
       <i data-lucide="flask-conical" style="width:18px;height:18px;flex-shrink:0;"></i>
-      <span><strong>Scientific Transparency:</strong> All VQC and Quantum Kernel outputs shown here are simulated experimental benchmarks. Quantum ML is an active research area and is not claimed to be automatically faster or more accurate than classical ML on tabular clinical datasets.</span>
+      <span><strong>Scientific Transparency:</strong> The PennyLane VQC below is trained on deterministic synthetic data using a local statevector simulator. It is a working quantum-circuit learning demo, not a clinical model or a quantum-hardware run; its scores do not establish an advantage over classical ML.</span>
     </div>
 
     <!-- 3D Quantum Environment + Controls -->
@@ -76,7 +76,7 @@
       <div class="panel-card">
         <div class="panel-header">
           <h3>3D Qubit Lattice &amp; Circuit Rails</h3>
-          <span class="badge badge-cyan">4-Qubit Angle Encoding</span>
+            <span class="badge badge-cyan">2-Qubit PennyLane VQC</span>
         </div>
         <div class="scanner-3d-stage" id="quantum3DStage" style="height:370px;"></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
@@ -85,21 +85,35 @@
             <input type="range" id="ansatzDepth" min="1" max="5" value="2" style="accent-color:var(--cyan);" />
           </label>
           <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-secondary btn-sm" id="runVqcBtn">Run Simulated VQC</button>
-            <button type="button" class="btn btn-purple btn-sm" id="runKernelBtn">Run Quantum Kernel</button>
+            <button type="button" class="btn btn-purple btn-sm" id="runVqcBtn">Train PennyLane QML</button>
           </div>
         </div>
       </div>
 
       <div class="panel-card">
         <div class="panel-header">
-          <h3>Classical ML vs. Simulated QML Benchmark</h3>
-          <span class="badge badge-amber">Synthetic Benchmark</span>
+          <h3>PennyLane VQC Training Results</h3>
+          <span class="badge badge-amber">Synthetic Dataset</span>
         </div>
-        <div class="chart-box" style="height:260px;"><canvas id="quantumCompareChart"></canvas></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;">
+          <section aria-labelledby="quantumAccuracyTitle">
+            <h4 id="quantumAccuracyTitle" style="margin:4px 0 8px;">Accuracy by Epoch</h4>
+            <div class="chart-box" style="height:210px;position:relative;">
+              <canvas id="quantumAccuracyChart" aria-label="Training and validation accuracy by epoch" role="img"></canvas>
+              <div id="quantumAccuracyEmptyState" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--text-muted);font-size:0.9rem;pointer-events:none;">Train the model to plot accuracy.</div>
+            </div>
+          </section>
+          <section aria-labelledby="quantumLossTitle">
+            <h4 id="quantumLossTitle" style="margin:4px 0 8px;">Mean Squared Error by Epoch</h4>
+            <div class="chart-box" style="height:210px;position:relative;">
+              <canvas id="quantumLossChart" aria-label="Training and validation mean squared error by epoch" role="img"></canvas>
+              <div id="quantumLossEmptyState" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--text-muted);font-size:0.9rem;pointer-events:none;">Train the model to plot loss.</div>
+            </div>
+          </section>
+        </div>
         <div id="quantumExpOutput" class="organ-section-box" style="margin-top:auto;">
           <h4>EXPERIMENT LOG</h4>
-          <p id="quantumLogText">Ready. Select "Run Simulated VQC" or "Run Quantum Kernel" to inspect simulated circuit fidelity and feature separation.</p>
+          <p id="quantumLogText">Ready. Train the PennyLane variational quantum classifier to see training and validation accuracy.</p>
         </div>
       </div>
     </div>
@@ -112,7 +126,7 @@
         <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="sliders"></i></div><h4>2. Feature Extraction</h4><p>Normalized clinical vector</p></div>
         <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="cpu"></i></div><h4>3. Classical ML</h4><p>Validated baseline score</p></div>
         <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="git-branch"></i></div><h4>4. Quantum Encoding</h4><p>ZZFeatureMap angle map</p></div>
-        <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="atom"></i></div><h4>5. QML Experiment</h4><p>Simulated VQC / Kernel</p></div>
+        <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="atom"></i></div><h4>5. QML Experiment</h4><p>PennyLane VQC</p></div>
         <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="layers"></i></div><h4>6. Hybrid Analysis</h4><p>Calibrated ensemble check</p></div>
         <div class="pipeline-node"><div class="pipeline-node-icon"><i data-lucide="eye"></i></div><h4>7. Explainable AI</h4><p>SHAP &amp; LIME attribution</p></div>
       </div>
@@ -125,12 +139,12 @@
   <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/quantum-scene.js"></script>
-  <script src="js/charts.js"></script>
+  <script src="js/charts.js?v=20261218-quantum-training-curves"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const qStage = document.getElementById('quantum3DStage');
       const qScene = new window.QXQuantumScene(qStage, { mode: 'full', accent: 0x00f0ff });
-      const qChart = window.QXCharts.initQuantumChart();
+      const qCharts = window.QXCharts.initQuantumCharts();
       const depthInput = document.getElementById('ansatzDepth');
       const depthVal = document.getElementById('depthVal');
       const logText = document.getElementById('quantumLogText');
@@ -140,26 +154,43 @@
         qScene.setCircuitDepth(Number(depthInput.value));
       });
 
-      document.getElementById('runVqcBtn').addEventListener('click', () => {
-        const d = Number(depthInput.value);
-        const auroc = (0.85 + d * 0.008).toFixed(3);
-        logText.textContent = `[SIMULATED VQC] Depth=${d} RealAmplitudes ansatz on 4 qubits -> Simulated AUROC=${auroc} vs Classical XGBoost 0.890. Note: Classical baseline remains primary production model.`;
-        if (qChart) {
-          qChart.data.datasets[1].data = [Number(auroc), 0.84, 0.89];
-          qChart.update();
+      document.getElementById('runVqcBtn').addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        const layers = Number(depthInput.value);
+        button.disabled = true;
+        logText.textContent = 'Training the PennyLane model on synthetic data. The local simulator may take a few seconds…';
+        try {
+          const response = await window.QX.api.request('/quantum/train', {
+            method: 'POST',
+            body: JSON.stringify({ layers })
+          });
+          const result = response.data;
+          logText.textContent = `${result.model} · PennyLane ${result.pennylane_version} · ${result.device} · ${result.wires} wires · ${result.layers} layers · ${result.epochs} epochs. Train accuracy: ${(result.train_accuracy * 100).toFixed(1)}%; validation accuracy: ${(result.validation_accuracy * 100).toFixed(1)}%; training MSE: ${result.train_mse}. ${result.dataset}.`;
+          if (qCharts) {
+            const history = result.history;
+            const epochs = history?.epochs;
+            const series = [history?.train_accuracy, history?.validation_accuracy, history?.train_mse, history?.validation_mse];
+            if (!Array.isArray(epochs) || epochs.length !== Number(result.epochs) || series.some((values) => !Array.isArray(values) || values.length !== epochs.length || values.some((value) => !Number.isFinite(Number(value)) || Number(value) < 0)) || series.slice(0, 2).some((values) => values.some((value) => Number(value) > 1))) {
+              throw new Error('The training service returned invalid learning-curve data.');
+            }
+            qCharts.accuracy.data.labels = epochs;
+            qCharts.accuracy.data.datasets[0].data = history.train_accuracy;
+            qCharts.accuracy.data.datasets[1].data = history.validation_accuracy;
+            qCharts.loss.data.labels = epochs;
+            qCharts.loss.data.datasets[0].data = history.train_mse;
+            qCharts.loss.data.datasets[1].data = history.validation_mse;
+            document.getElementById('quantumAccuracyEmptyState').style.display = 'none';
+            document.getElementById('quantumLossEmptyState').style.display = 'none';
+            qCharts.accuracy.update();
+            qCharts.loss.update();
+          }
+          window.QX.toast('PennyLane QML training completed', 'success');
+        } catch (error) {
+          logText.textContent = error instanceof Error ? error.message : 'PennyLane training failed.';
+          window.QX.toast(logText.textContent, 'warn');
+        } finally {
+          button.disabled = false;
         }
-        window.QX.toast('Simulated VQC experiment completed');
-      });
-
-      document.getElementById('runKernelBtn').addEventListener('click', () => {
-        const d = Number(depthInput.value);
-        const auroc = (0.86 + Math.min(d, 4) * 0.009).toFixed(3);
-        logText.textContent = `[SIMULATED QUANTUM KERNEL] ZZFeatureMap pairwise state overlap matrix computed -> Simulated AUROC=${auroc}. Useful for small-sample kernel boundary experiments.`;
-        if (qChart) {
-          qChart.data.datasets[1].data = [Number(auroc), 0.85, 0.90];
-          qChart.update();
-        }
-        window.QX.toast('Simulated Quantum Kernel evaluation completed');
       });
     });
   </script>

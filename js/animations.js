@@ -18,7 +18,13 @@
       heroHolo = new global.QXHumanHologram(heroCanvas, {
         interactive: true,
         autoRotate: true,
-        cinematicIntro: true,
+        cinematicIntro: false,
+        showScanBeam: false,
+        bodyModelUrls: {
+          muscles: 'assets/models/human-muscles.glb',
+          skeleton: 'assets/models/human-skeleton.glb'
+        },
+        heartModelUrl: 'assets/models/human-heart-cutaway.glb',
         onOrganSelect: (organId) => {
           location.href = `human-body.html?organ=${encodeURIComponent(organId)}`;
         }

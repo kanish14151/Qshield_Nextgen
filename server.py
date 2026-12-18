@@ -95,7 +95,7 @@ def extract_groq_reply(result):
 
 @app.get("/")
 def home():
-    return FileResponse(PROJECT_ROOT / "index.html")
+    return FileResponse(PROJECT_ROOT / "index.html", headers={"Cache-Control": "no-cache, must-revalidate"})
 
 
 @app.post("/add-user", status_code=201)
@@ -147,24 +147,31 @@ def add_patient_details(payload: dict = Body(...)):
 
     name = payload.get("name")
     age = payload.get("age")
+    if isinstance(age, str) and re.fullmatch(r"\s*\d+\s*", age):
+        age = int(age.strip())
     gender = payload.get("gender")
     if not isinstance(name, str) or not 2 <= len(name.strip()) <= 120:
         raise HTTPException(status_code=400, detail="Name must be between 2 and 120 characters.")
     if not isinstance(age, int) or isinstance(age, bool) or not 1 <= age <= 120:
         raise HTTPException(status_code=400, detail="Age must be a whole number between 1 and 120.")
+    if isinstance(gender, str):
+        gender = gender.strip().lower()
     if not isinstance(gender, str) or gender not in ALLOWED_GENDERS:
         raise HTTPException(status_code=400, detail="Select a valid gender option.")
 
     details = {}
     for field in ("conditions", "allergies", "medications"):
         value = payload.get(field, "")
+        if value is None:
+            value = ""
         if not isinstance(value, str) or len(value) > MAX_HEALTH_DETAIL_LENGTH:
             raise HTTPException(
                 status_code=400,
                 detail=f"{field.capitalize()} must be 2000 characters or fewer.",
             )
         details[field] = value.strip()
-    if payload.get("consent") is not True:
+    consent = payload.get("consent")
+    if consent not in (True, "true", "on", 1):
         raise HTTPException(status_code=400, detail="Confirm the sample data notice before saving.")
 
     try:
@@ -203,8 +210,22 @@ def add_patient_details(payload: dict = Body(...)):
             connection.rollback()
         except mysql.connector.Error:
             logger.warning("MySQL details rollback failed.")
-        logger.warning("MySQL details save failed (code %s).", error.errno)
-        raise HTTPException(status_code=500, detail="Unable to save details to MySQL.") from error
+        logger.warning("MySQL details save failed (code %s): %s", error.errno, error.msg)
+        if error.errno == 1142:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "The MySQL app account lacks INSERT permission for patient_details. "
+                    "A database administrator must grant that table permission before saving can work."
+                ),
+            ) from error
+        if error.errno == 1146:
+            detail = "The patient_details table is missing. Run database.sql in the my_website_db schema, then retry."
+        elif error.errno in {1054, 1058}:
+            detail = "The patient_details table has an outdated schema. Apply database.sql and try again."
+        else:
+            detail = f"Unable to save details to MySQL (database error {error.errno})."
+        raise HTTPException(status_code=500, detail=detail) from error
     finally:
         close_mysql(cursor, connection)
 
@@ -424,8 +445,34 @@ def analyze_report(payload: dict = Body(...)):
         )
 
 
+@app.post("/api/quantum/train")
+def train_quantum_demo(payload: dict = Body(...)):
+    layers = payload.get("layers", 2)
+    if not isinstance(layers, int) or isinstance(layers, bool) or not 1 <= layers <= 5:
+        raise HTTPException(status_code=400, detail="Circuit layers must be an integer from 1 to 5.")
+
+    try:
+        from pennylane_model import train_synthetic_classifier
+    except ImportError as error:
+        logger.warning("PennyLane is unavailable: %s", error)
+        raise HTTPException(
+            status_code=503,
+            detail="PennyLane is not installed. Run `py -m pip install -r requirements.txt`, then restart the server.",
+        ) from error
+
+    try:
+        return train_synthetic_classifier(layers=layers)
+    except Exception as error:
+        logger.exception("PennyLane QML training failed.")
+        raise HTTPException(status_code=500, detail="PennyLane could not complete the QML training run.") from error
+
+
 @app.get("/api/health/mysql")
+@app.get("/api/health")
 def mysql_health():
+    host = os.environ.get("MYSQL_HOST", "localhost")
+    port = os.environ.get("MYSQL_PORT", "3306")
+    database = os.environ.get("MYSQL_DATABASE", "my_website_db")
     connection = None
     cursor = None
     try:
@@ -437,14 +484,40 @@ def mysql_health():
                 status_code=503,
                 content={"error": "MySQL connection check did not return the expected result."},
             )
-        return {"status": "connected"}
+        return {
+            "database_type": "MySQL",
+            "status": "connected",
+            "host": host,
+            "port": port,
+            "database": database,
+            "sqlite": {"status": "not_configured", "path": None},
+        }
     except ValueError as error:
-        return JSONResponse(status_code=503, content={"error": str(error)})
+        return JSONResponse(
+            status_code=503,
+            content={
+                "database_type": "MySQL",
+                "status": "disconnected",
+                "host": host,
+                "port": port,
+                "database": database,
+                "sqlite": {"status": "not_configured", "path": None},
+                "error": str(error),
+            },
+        )
     except mysql.connector.Error as error:
         logger.warning("MySQL connection check failed (code %s).", error.errno)
         return JSONResponse(
             status_code=503,
-            content={"error": "Unable to connect to MySQL. Check the server settings."},
+            content={
+                "database_type": "MySQL",
+                "status": "disconnected",
+                "host": host,
+                "port": port,
+                "database": database,
+                "sqlite": {"status": "not_configured", "path": None},
+                "error": "Unable to connect to MySQL. Check the server settings.",
+            },
         )
     finally:
         close_mysql(cursor, connection)
@@ -468,7 +541,10 @@ def serve_asset(asset_path: str):
         raise HTTPException(status_code=404)
     if not file_path.is_file():
         raise HTTPException(status_code=404)
-    return FileResponse(file_path)
+    headers = {}
+    if file_path.suffix.lower() in {".html", ".css", ".js"}:
+        headers["Cache-Control"] = "no-cache, must-revalidate"
+    return FileResponse(file_path, headers=headers)
 
 
 if __name__ == "__main__":

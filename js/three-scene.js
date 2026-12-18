@@ -6,6 +6,9 @@
 (function (global) {
   'use strict';
 
+  // Shared vertical adjustment: approximately three procedural rib spacings.
+  const THORAX_DROP = 0.12;
+
   /**
    * Builds a sculpted, anatomically proportioned 3D holographic human body
    * with separate selectable internal organs and skeletal system,
@@ -22,6 +25,7 @@
         cinematicIntro: !!options.cinematicIntro,
         compact: !!options.compact,
         focusOnly: !!options.focusOnly,
+        heartScale: Number.isFinite(options.heartScale) ? options.heartScale : 1,
         heartModelUrl: options.heartModelUrl || null,
         bodyModelUrls: options.bodyModelUrls || null,
         showParticles: options.showParticles !== false,
@@ -505,11 +509,12 @@
         if (!maxDimension) return;
 
         const wrapper = new THREE.Group();
-        wrapper.position.set(0, 1.74, 0.06);
-        model.position.sub(center);
-        model.scale.setScalar(0.28 / maxDimension);
+        wrapper.position.set(0, 1.74 - THORAX_DROP, 0.06);
+        const modelScale = 0.28 / maxDimension;
+        model.scale.setScalar(modelScale);
+        model.position.copy(center).multiplyScalar(-modelScale);
         wrapper.add(model);
-        wrapper.scale.set(0.75, 0.78, 0.72);
+        wrapper.scale.set(0.75, 0.78, 0.72).multiplyScalar(this.options.heartScale);
         wrapper.userData.baseScale = wrapper.scale.clone();
         wrapper.userData.basePosition = wrapper.position.clone();
         wrapper.userData.baseRotation = wrapper.rotation.clone();
@@ -519,7 +524,7 @@
           if (fallback.parent) fallback.parent.remove(fallback);
           this._disposeObject(fallback);
         }
-        this._registerOrgan('heart', wrapper, new THREE.Vector3(0, 1.74, 0.06));
+        this._registerOrgan('heart', wrapper, new THREE.Vector3(0, 1.74 - THORAX_DROP, 0.06));
         this.heartCoreGroup = wrapper;
         this.assetGroups.heart = wrapper;
         if (this.selectedOrgan === 'heart') this.focusOrgan('heart');
@@ -560,8 +565,11 @@
             return;
           }
 
-          model.position.sub(center);
-          model.scale.setScalar(2.12 / maxDimension);
+          // Fit both imported layers to the same anatomical height, not each
+          // model's widest axis; this keeps muscle, skeleton and shell aligned.
+          const modelScale = 2.12 / size.y;
+          model.scale.setScalar(modelScale);
+          model.position.copy(center).multiplyScalar(-modelScale);
           model.position.y += 1.06;
           loaded[id] = model;
           settled += 1;
@@ -574,8 +582,11 @@
       if (this.isDisposed || generation !== this.bodyLoadGeneration) return;
       if (!Object.keys(models).length) return;
       this.shellGroup.visible = true;
+      // Keep the translucent full-body shell behind imported anatomy layers.
+      // Hiding the torso and limbs here makes the loaded muscles/organs appear
+      // as detached pieces on compact stages such as the homepage hero.
       this.shellMeshes.forEach(({ mesh }) => {
-        mesh.visible = mesh.userData.organId === 'head' || mesh.userData.organId === 'neck';
+        mesh.visible = true;
       });
 
       Object.entries(models).forEach(([id, model]) => {
@@ -641,7 +652,8 @@
     _buildInternalOrgans() {
       // A. BRAIN (Q-NEURO)
       const brainGroup = new THREE.Group();
-      brainGroup.position.set(0, 0.26, 0.08);
+      // Child anatomy uses skull-space coordinates, so only offset it in depth.
+      brainGroup.position.set(0, 0, 0.08);
       const brainMat = this._makeOrganMaterial(0xc56b79, 0x391018, 0.86);
       brainMat.roughness = 0.72;
       brainMat.metalness = 0.02;
@@ -682,12 +694,12 @@
         );
         brainGroup.add(node);
       }
-      this._registerOrgan('brain', brainGroup, new THREE.Vector3(0, 2.245, 0.08));
+      this._registerOrgan('brain', brainGroup, new THREE.Vector3(0, 1.985, -0.07));
 
       // B. HEART (Q-HEART) - Original procedural cutaway with chambers and vessels
       const heartGroup = new THREE.Group();
-      heartGroup.position.set(0, 1.74, 0.06);
-      heartGroup.scale.set(0.75, 0.78, 0.72);
+      heartGroup.position.set(0, 1.74 - THORAX_DROP, 0.06);
+      heartGroup.scale.set(0.75, 0.78, 0.72).multiplyScalar(this.options.heartScale);
       heartGroup.userData.baseScale = heartGroup.scale.clone();
       const heartMat = new THREE.MeshPhysicalMaterial({
         color: 0x84283b,
@@ -776,7 +788,7 @@
       this.heartCoreGroup = heartGroup;
       heartGroup.userData.basePosition = heartGroup.position.clone();
       heartGroup.userData.baseRotation = heartGroup.rotation.clone();
-      this._registerOrgan('heart', heartGroup, new THREE.Vector3(0, 1.74, 0.06));
+      this._registerOrgan('heart', heartGroup, new THREE.Vector3(0, 1.74 - THORAX_DROP, 0.06));
 
       // C. LUNGS (Q-RESPIRA)
       const lungsGroup = new THREE.Group();
@@ -849,8 +861,8 @@
         ]);
         lungsGroup.add(new THREE.Mesh(new THREE.TubeGeometry(bronchusCurve, 16, 0.0065, 8, false), airwayMat));
       });
-      lungsGroup.position.set(0, 0.17, 0.04);
-      this._registerOrgan('lungs', lungsGroup, new THREE.Vector3(-0.095, 1.71, 0.05));
+      lungsGroup.position.set(0, 0.17 - THORAX_DROP, 0.04);
+      this._registerOrgan('lungs', lungsGroup, new THREE.Vector3(-0.095, 1.71 - THORAX_DROP, 0.05));
 
       // D. LIVER (Q-LIVER) - Right upper quadrant
       const liverGroup = new THREE.Group();
@@ -1149,11 +1161,11 @@
       this.selectedOrgan = organId;
 
       const presets = {
-        brain: { target: [0, 2.245, -0.07], cam: [0, 2.305, 0.68] },
+        brain: { target: [0, 1.985, -0.07], cam: [0, 2.045, 0.68] },
         head: { target: [0, 1.92, 0], cam: [0.25, 1.98, 1.05] },
         neck: { target: [0, 1.72, 0], cam: [0.25, 1.76, 1.05] },
-        heart: { target: [0, 1.74, -0.1], cam: [0.2, 1.78, 0.57] },
-        lungs: { target: [0, 1.71, -0.1], cam: [-0.28, 1.78, 1.05] },
+        heart: { target: [0, 1.62, -0.1], cam: [0.2, 1.66, 0.57] },
+        lungs: { target: [0, 1.59, -0.1], cam: [-0.28, 1.66, 1.05] },
         chest: { target: [0, 1.45, -0.04], cam: [0.22, 1.5, 1.31] },
         liver: { target: [-0.05, 1.25, -0.1], cam: [-0.36, 1.3, 0.84] },
         stomach: { target: [0.04, 1.23, -0.085], cam: [0.36, 1.28, 0.75] },

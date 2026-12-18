@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database Status | Q-SHIELD X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261218-sidebar-topbar">
+<link rel="stylesheet" href="css/responsive.css?v=20261218-sidebar-topbar">
+  <style>
+    :root { color-scheme: dark; font-family: Inter, Segoe UI, sans-serif; background: #07111b; color: #e8f2fb; }
+    body { margin: 0; min-height: 100vh; box-sizing: border-box; }
+    main { width: min(900px, calc(100% - 40px)); margin: 56px auto; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin-bottom: 8px; }
+    .muted { color: #9bb0c2; }
+    section { margin-top: 20px; padding: 20px; border: 1px solid #263c4d; border-radius: 14px; background: #0d1c29; }
+    h2 { margin: 0 0 14px; font-size: 1.1rem; }
+    dl { display: grid; grid-template-columns: 130px 1fr; gap: 10px 16px; margin: 0; overflow-wrap: anywhere; }
+    dt { color: #9bb0c2; } dd { margin: 0; }
+    #state { font-weight: 700; color: #ffc66d; }
+    #state.connected { color: #69e0ad; }
+    #state.disconnected { color: #ff8585; }
+    #refresh { margin-top: 20px; padding: 10px 16px; border: 0; border-radius: 8px; color: #07111b; background: #70d8ec; font: inherit; font-weight: 700; cursor: pointer; }
+    @media (max-width: 430px) { dl { grid-template-columns: 1fr; gap: 4px; } dd { margin-bottom: 8px; } }
+  </style>
+</head>
+<body>
+  <div class="quantum-grid-bg" aria-hidden="true"></div>
+  <header class="qx-navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i data-lucide="shield-plus" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text"><span class="brand-name">Q-SHIELD X</span><span class="brand-sub">Quantum Bio-Intelligence</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="human-body.html">3D Human Body</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="heartbeat.html">Q-Heart</a></li>
+        <li><a href="quantum-ai.html">Quantum AI</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger"><span>Modules</span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i></button>
+          <div class="nav-dropdown-menu">
+            <a href="reports.html">Q-Report Intelligence</a>
+            <a href="explain-ai.html">Q-Explain AI</a>
+            <a href="risk-engine.html">Q-Risk Engine</a>
+            <a href="chatbot.html">Q-Care Assistant</a>
+            <a href="doctors.html">Doctor Discovery</a>
+          </div>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" id="reducedMotionBtn" class="icon-btn" title="Toggle Reduced Motion" aria-label="Toggle Reduced Motion"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></button>
+        <a href="login.html" class="btn btn-secondary btn-sm" data-auth-link>Sign In</a>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="index.html">Home</a>
+    <a href="human-body.html">3D Human Body</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="heartbeat.html">Q-Heart</a>
+    <a href="quantum-ai.html">Quantum AI</a>
+    <a href="reports.html">Q-Report Intelligence</a>
+    <a href="explain-ai.html">Q-Explain AI</a>
+    <a href="risk-engine.html">Q-Risk Engine</a>
+    <a href="chatbot.html">Q-Care Assistant</a>
+    <a href="doctors.html">Doctor Discovery</a>
+    <a href="login.html">Sign In</a>
+  </nav>
+  <main>
+    <h1>Database status</h1>
+    <p class="muted">Live connection check from this Q-SHIELD server.</p>
+    <section aria-live="polite">
+      <h2>MySQL</h2>
+      <dl>
+        <dt>Status</dt><dd id="state">Checking…</dd>
+        <dt>Host</dt><dd id="host">—</dd>
+        <dt>Port</dt><dd id="port">—</dd>
+        <dt>Database</dt><dd id="database">—</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>SQLite</h2>
+      <dl><dt>Status</dt><dd id="sqlite-state">Not configured</dd><dt>File path</dt><dd>—</dd></dl>
+      <p class="muted">This app currently uses MySQL; it does not have an SQLite database file.</p>
+    </section>
+    <button type="button" id="refresh">Check again</button>
+  </main>
+  <script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    async function refreshStatus() {
+      const state = document.querySelector('#state');
+      state.textContent = 'Checking…';
+      state.className = '';
+      try {
+        const response = await fetch('/api/health/mysql', { cache: 'no-store' });
+        const data = await response.json();
+        state.textContent = data.status === 'connected' ? 'Connected' : 'Disconnected';
+        state.className = data.status;
+        document.querySelector('#host').textContent = data.host ?? '—';
+        document.querySelector('#port').textContent = data.port ?? '—';
+        document.querySelector('#database').textContent = data.database ?? '—';
+      } catch {
+        state.textContent = 'Server unavailable';
+        state.className = 'disconnected';
+      }
+    }
+    document.querySelector('#refresh').addEventListener('click', refreshStatus);
+    refreshStatus();
+  </script>
+</body>
+</html>

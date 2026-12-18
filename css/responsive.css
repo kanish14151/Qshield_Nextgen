@@ -161,7 +161,31 @@
   }
 }
 
+@media (max-width: 1360px) {
+  .has-qx-module-sidebar .nav-links {
+    display: none;
+  }
+  .has-qx-module-sidebar .mobile-menu-btn {
+    display: grid;
+  }
+}
+
 @media (max-width: 1024px) {
+  .qx-module-sidebar-fixed {
+    display: none;
+  }
+  .has-qx-module-sidebar {
+    padding-left: 0;
+  }
+  .has-qx-module-sidebar .qx-navbar {
+    left: 0;
+  }
+  .has-qx-module-sidebar .qx-navbar .nav-inner {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-left: auto;
+  }
+
   .nav-links {
     display: none;
   }
